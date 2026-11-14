@@ -196,8 +196,25 @@ td, th {
 }
 
 /* Custom CSS for DomainMOD theme */
+/*
+ * Always show the page's scrollbar, even on pages too short to scroll, so moving between pages never shifts the layout
+ * sideways. In Chromium browsers, styling the scrollbar turns off the overlay scrollbars (which hide themselves and, on
+ * Linux, depend on the system's light or dark mode), so it looks the same in both modes. Other browsers keep their own
+ * scrollbars. The thumb's grey keeps a 3:1 contrast with the track.
+ */
 html {
     overflow-y: scroll;
+}
+html::-webkit-scrollbar {
+    width: 12px;
+}
+html::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+html::-webkit-scrollbar-thumb {
+    background: #808080;
+    border: 3px solid #f1f1f1;
+    border-radius: 6px;
 }
 p {
     font-family: "Verdana", sans-serif;
