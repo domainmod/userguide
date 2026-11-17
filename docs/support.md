@@ -4,6 +4,8 @@ Questions, problems, and feature requests (including new registrar integrations)
 
 [https://support.domainmod.org](https://support.domainmod.org)
 
+If we need to look at your database to help, we'll arrange a safe, temporary way to do it privately. Please never post or email your passwords.
+
 The Support Portal also has a project Roadmap, built automatically from what users have submitted and where each item stands (Planned, In Progress, Completed, and so on), so you can see how development is progressing.
 
 [View the Project Roadmap](https://support.domainmod.org/roadmap)
