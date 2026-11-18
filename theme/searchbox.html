@@ -1,5 +1,6 @@
-<div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="{{ 'search.html'|url }}" method="get">
-    <input type="text" name="q" placeholder="Search the User Guide" title="Search the User Guide" />
-  </form>
-</div>
+{#- The search box: a plain form that opens the search page, which runs the search. -#}
+<form class="dm-guide-search" action="{{ 'search.html'|url }}" method="get" role="search">
+    <label class="visually-hidden" for="dm-guide-search-input">Search the User Guide</label>
+    <input class="form-control" type="search" name="q" id="dm-guide-search-input" placeholder="Search the guide" autocomplete="off">
+    <button class="btn dm-guide-search-button" type="submit"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search</span></button>
+</form>

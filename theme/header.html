@@ -1,0 +1,45 @@
+{#-
+The site header, the same as domainmod.org's (_includes/layout/site-header.inc.php): the logo, the main menu (a collapse
+on phones), the colour-mode switcher, and the demo button. Every link is an absolute https://domainmod.org URL, so it
+works in the copy of the guide inside the DomainMOD app too. The guide is part of the Docs section, so that link is
+marked with aria-current="true".
+-#}
+{%- set dm_menu = [
+    ('Download', 'https://domainmod.org/download/', false),
+    ('Docs', 'https://domainmod.org/docs/', true),
+    ('Support', 'https://domainmod.org/support/', false),
+    ('News', 'https://domainmod.org/news/', false),
+    ('About', 'https://domainmod.org/about/', false),
+] %}
+<header class="dm-header sticky-lg-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container-xl">
+            <a class="navbar-brand" href="https://domainmod.org/">
+                <span class="dm-logo dm-logo--filter"><img class="dm-logo-image" src="{{ 'img/logo.png'|url }}" width="264" height="40" alt="DomainMOD home"><img class="dm-logo-icon" src="{{ 'img/logo.png'|url }}" width="264" height="40" alt=""></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dm-menu" aria-controls="dm-menu" aria-expanded="false">
+                <i class="bi bi-list" aria-hidden="true"></i><span class="visually-hidden">Menu</span>
+            </button>
+            <div class="collapse navbar-collapse" id="dm-menu">
+                <ul class="navbar-nav mx-lg-auto">
+                    {%- for label, href, current in dm_menu %}
+                    <li class="nav-item"><a class="nav-link" href="{{ href }}"{% if current %} aria-current="true"{% endif %}>{{ label }}</a></li>
+                    {%- endfor %}
+                </ul>
+                <div class="d-flex align-items-center gap-2 py-2 py-lg-0">
+                    <div class="dropdown">
+                        <button class="btn btn-link dm-mode dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                            <i class="bi bi-circle-half" aria-hidden="true"></i><span class="visually-hidden">Color Mode</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-start dropdown-menu-lg-end">
+                            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-dm-mode="light" aria-pressed="false"><i class="bi bi-sun-fill" aria-hidden="true"></i>Light<i class="bi bi-check2 ms-auto dm-mode-check" aria-hidden="true"></i></button></li>
+                            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-dm-mode="dark" aria-pressed="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i>Dark<i class="bi bi-check2 ms-auto dm-mode-check" aria-hidden="true"></i></button></li>
+                            <li><button type="button" class="dropdown-item d-flex align-items-center gap-2" data-dm-mode="auto" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i>Auto<i class="bi bi-check2 ms-auto dm-mode-check" aria-hidden="true"></i></button></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-outline-primary dm-pill" href="https://demo.domainmod.org">Try the Demo</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

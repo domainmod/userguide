@@ -1,10 +1,6 @@
-{% for toc_item in page.toc %}
-    <li class="toctree-l{{ navlevel + 1 }}"><a href="{{ toc_item.url }}">{{ toc_item.title }}</a></li>
-    {% if toc_item.children %}
-        <ul>
-        {% for toc_item in toc_item.children %}
-            <li><a class="toctree-l{{ navlevel + 2 }}" href="{{ toc_item.url }}">{{ toc_item.title }}</a></li>
-        {% endfor %}
-        </ul>
-    {% endif %}
-{% endfor %}
+{#- The page's table of contents, on wide screens only: its headings, two levels deep. Its label isn't a heading, so
+    the page's headings (and their IDs) stay exactly as the page's Markdown makes them. -#}
+<aside class="dm-guide-toc" aria-label="On this page">
+    <p class="dm-guide-toc-heading" aria-hidden="true">On This Page</p>
+    {% include "toc-list.html" %}
+</aside>

@@ -1,13 +1,40 @@
+{#- The guide's 404 page, in the site's style: the title band, then a few places to go and a search box. MkDocs serves
+    it from any path, so its links are absolute from the guide's root. -#}
+{%- set dm_simple_page = true %}
 {% extends "base.html" %}
 
 {%- block htmltitle %}
-  <title>Page Not Found - {{ config.site_name }}</title>
+<title>Page Not Found (404) - {{ config.site_name }}</title>
 {%- endblock %}
 
-{% block content %}
+{%- block site_meta %}
+<meta name="robots" content="noindex">
+{%- endblock %}
 
-  <h1 id="404-page-not-found">404</h1>
+{%- block page_header %}
+<div class="dm-page-header">
+    <div class="container-xl">
+        <p class="dm-guide-eyebrow"><a href="{{ nav.homepage.url|url }}">User Guide</a></p>
+        <h1 class="dm-page-title" id="404-page-not-found">Page not found</h1>
+        <p class="dm-page-intro">We're sorry, but the User Guide page you're trying to load doesn't exist</p>
+    </div>
+</div>
+{%- endblock %}
 
-  <p><strong>Page not found</strong></p>
-
+{% block simple_content %}
+<div class="row g-4 gy-lg-5">
+    <div class="col-lg-6">
+        <h2 class="dm-h3 mb-3">Search the guide</h2>
+        {% include "searchbox.html" %}
+    </div>
+    <div class="col-lg-6">
+        <h2 class="dm-h3 mb-3">Try one of these instead</h2>
+        <ul class="dm-link-list" role="list">
+            <li><a href="{{ nav.homepage.url|url }}"><span>User Guide</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="{{ 'getting-started/'|url }}"><span>Getting Started</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="{{ 'upgrading/'|url }}"><span>Upgrading</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="{{ 'faq/'|url }}"><span>Frequently Asked Questions</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>
+        </ul>
+    </div>
+</div>
 {% endblock %}

@@ -1,16 +1,36 @@
+{#- The search page. MkDocs' search script (search/main.js) reads the query from ?q=, fills in the box, and lists the
+    results under it as you type. -#}
+{%- set dm_search_page = true %}
 {% extends "base.html" %}
 
+{%- block htmltitle %}
+<title>Search - {{ config.site_name }}</title>
+{%- endblock %}
+
+{%- block site_meta %}
+<meta name="robots" content="noindex">
+{%- endblock %}
+
+{%- block page_header %}
+<div class="dm-page-header">
+    <div class="container-xl">
+        <p class="dm-guide-eyebrow"><a href="{{ nav.homepage.url|url }}">User Guide</a></p>
+        <h1 class="dm-page-title" id="search">Search</h1>
+    </div>
+</div>
+{%- endblock %}
+
 {% block content %}
-
-  <h1 id="search">Search Results</h1>
-
-  <form id="content_search" action="search.html">
-    <span role="status" aria-live="polite" class="ui-helper-hidden-accessible"></span>
-    <input name="q" id="mkdocs-search-query" type="text" class="search_input search-query ui-autocomplete-input" placeholder="Search the User Guide" autocomplete="off" autofocus title="Type search term here">
-  </form>
-
-  <div id="mkdocs-search-results" class="search-results">
-    Searching...
-  </div>
-
+<form class="dm-guide-search dm-guide-search--page" action="{{ 'search.html'|url }}" method="get" role="search">
+    <label class="visually-hidden" for="mkdocs-search-query">Search the User Guide</label>
+    <input class="form-control form-control-lg" type="search" name="q" id="mkdocs-search-query" placeholder="Search the User Guide" autocomplete="off" autofocus>
+    <button class="btn dm-guide-search-button" type="submit"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search</span></button>
+</form>
+<h2 class="visually-hidden">Search results</h2>
+{#- The results aren't a live region, since a screen reader would read every result after each keystroke. guide.js
+    announces just the count in the status below instead. -#}
+<p class="visually-hidden" id="dm-search-status" role="status"></p>
+<div id="mkdocs-search-results" class="dm-guide-results" data-no-results-text="No pages match your search. Searches need at least three characters.">
+    <p>Type at least three characters to search the guide.</p>
+</div>
 {% endblock %}

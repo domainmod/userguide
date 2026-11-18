@@ -1,11 +1,8 @@
 Installation
 ------------
-<h4>Is the MySQL extension supported in PHP, or just the MySQLi extension?</h4>
+<h4>Which PHP database extensions does DomainMOD need?</h4>
 
-For security reasons DomainMOD only supports the MySQLi extension. If you're receiving messages that the MySQLi extension is unavailable in PHP you will need to install and enable it on your server before you can use DomainMOD.
-
-!!! note
-    As of v4.07, DomainMOD uses the PDO extension instead of the MySQLi extension.
+DomainMOD needs both the PDO extension with its MariaDB/MySQL driver (`pdo_mysql`), which it uses for everyday work, and the MySQLi extension (`mysqli`), which it uses to restore a database backup. The old MySQL extension isn't supported. If the installer or the System Information page says either one is disabled, install and enable that module on your server.
 
 
 <BR>Configuration

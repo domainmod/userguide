@@ -1,160 +1,132 @@
-<!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+{#-
+The User Guide's layout, matching domainmod.org's inner pages: the site header, a title band, then the page with the
+page list on the left (a collapse on phones), the content, and the page's table of contents on wide screens, with
+previous and next links under the content, and the site footer.
+
+No inline scripts, no style attributes, and no event handlers, so the guide works under a strict CSP (domainmod.org's
+gateway header, and both branches of the DomainMOD app's own policy). The search script's base_url comes from
+data-base-url on <html>, read by js/guide.js. Templates set these before extending this one:
+  dm_search_page  the search page: loads MkDocs' search script (search/main.js) and leaves out the sidebar's search box
+  dm_simple_page  a page with no sidebar or table of contents, such as the 404 page
+-#}
+{%- if page and page.is_homepage %}{% set dm_title = 'User Guide' %}{% elif page and page.title %}{% set dm_title = page.title %}{% endif %}
+{%- set dm_has_toc = page and page.toc and page.toc|length > 0 and not dm_simple_page -%}
+<!doctype html>
+<html lang="en" data-bs-theme="light" data-base-url="{{ base_url|e }}">
 <head>
-  {%- block site_meta %}
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {% if page and page.is_homepage %}<meta name="description" content="{{ config.site_description }}">{% endif %}
-  {% if config.site_author %}<meta name="author" content="{{ config.site_author }}">{% endif %}
-  {% if config.site_favicon %}<link rel="shortcut icon" href="{{ config.site_favicon|url }}">
-  {% else %}<link rel="shortcut icon" href="{{ 'img/favicon.ico'|url }}">{% endif %}
-  {%- endblock %}
-
-  {%- block htmltitle %}
-  <title>{% if page and page.title and not page.is_homepage %}{{ page.title }} - {% endif %}{{ config.site_name }}</title>
-  {%- endblock %}
-
-  {%- block styles %}
-  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
-
-  <link rel="stylesheet" href="{{ 'css/theme.css'|url }}" type="text/css" />
-  <link rel="stylesheet" href="{{ 'css/theme_extra.css'|url }}" type="text/css" />
-  {%- if config.theme.highlightjs %}
-  <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-  {%- endif %}
-  {%- for path in config['extra_css'] %}
-  <link href="{{ path|url }}" rel="stylesheet">
-  {%- endfor %}
-  {%- endblock %}
-
-  {%- block libs %}
-  {% if page %}
-  <script>
-    // Current page data
-    var mkdocs_page_name = {{ page.title|tojson|safe }};
-    var mkdocs_page_input_path = {{ page.file.src_path|string|tojson|safe }};
-    var mkdocs_page_url = {{ page.abs_url|tojson|safe }};
-  </script>
-  {% endif %}
-  <script src="{{ 'js/jquery-3.7.1.min.js'|url }}" defer></script>
-  <script src="{{ 'js/modernizr-2.8.3.min.js'|url }}" defer></script>
-  {%- if config.theme.highlightjs %}
-  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-  {%- for lang in config.theme.hljs_languages %}
-  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/{{lang}}.min.js"></script>
-  {%- endfor %}
-  <script>hljs.initHighlightingOnLoad();</script>
-  {%- endif %}
-  {%- endblock %}
-
-  {%- block extrahead %} {% endblock %}
-
-  {%- block analytics %}
-  {% if config.google_analytics %}
-  <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-      ga('create', '{{ config.google_analytics[0] }}', '{{ config.google_analytics[1] }}');
-      ga('send', 'pageview');
-  </script>
-  {% endif %}
-  {%- endblock %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- block htmltitle %}
+<title>{% if page and page.title and not page.is_homepage %}{{ page.title|striptags }} - {% endif %}{{ config.site_name }}</title>
+{%- endblock %}
+{%- block site_meta %}
+{%- if page and page.is_homepage and config.site_description %}
+<meta name="description" content="{{ config.site_description|e }}">
+{%- endif %}
+{%- if page and page.canonical_url %}
+<link rel="canonical" href="{{ page.canonical_url|e }}">
+{%- endif %}
+{%- endblock %}
+<script src="{{ 'js/colour-mode.js'|url }}"></script>
+<link rel="preload" href="{{ 'fonts/source-sans-3/files/source-sans-3-latin-400-normal.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'fonts/source-sans-3/files/source-sans-3-latin-600-normal.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ 'vendor/bootstrap/5.3.8/css/bootstrap.min.css'|url }}">
+<link rel="stylesheet" href="{{ 'vendor/bootstrap-icons/1.13.2/bootstrap-icons.min.css'|url }}">
+<link rel="stylesheet" href="{{ 'fonts/source-sans-3/source-sans-3.css'|url }}">
+<link rel="stylesheet" href="{{ 'css/domainmod-tokens.css'|url }}">
+<link rel="stylesheet" href="{{ 'css/guide.css'|url }}">
+{%- for path in config.extra_css %}
+<link rel="stylesheet" href="{{ path|url }}">
+{%- endfor %}
+<link rel="shortcut icon" href="{{ 'img/favicon.ico'|url }}">
+{%- block extrahead %}{% endblock %}
 </head>
-
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-
-    {# SIDE NAV, TOGGLES ON MOBILE #}
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-      <div class="wy-side-nav-search">
-    {%- block site_name %}
-        <!--<a href="{{ nav.homepage.url|url }}" class="icon icon-home"> {{ config.site_name }}</a>-->
-	  {%- endblock %}
-	  {%- block search_button %}
-        {% if 'search' in config['plugins'] %}{% include "searchbox.html" %}{% endif %}
-	  {%- endblock %}
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-        {%- block site_nav %}
-	<ul class="current">
-	  {% set navlevel = 1 %}
-          {% for nav_item in nav %}
-            <li class="toctree-l{{ navlevel }}{% if nav_item.active and not nav_item.children %} current{%endif%}">
-		{% include 'nav.html' %}
-	    </li>
-          {% endfor %}
-        </ul>
-    {%- endblock %}
-      </div>
-      &nbsp;
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      {# MOBILE NAV, TRIGGLES SIDE NAV ON TOGGLE #}
-      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
-        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-        <!--<a href="{{ nav.homepage.url|url }}">{{ config.site_name }}</a>-->
-        <a href="{{ nav.homepage.url|url }}">User Guide</a>
-      </nav>
-
-      {# PAGE CONTENT #}
-      <div class="wy-nav-content">
-
-        <span class="domainmod-logo">
-          <a href="https://domainmod.org"><img width="264" height="40" src="{{ 'img/logo.png'|url }}" alt="DomainMOD"></a>
-        </span>
-
-        <div class="rst-content" style="padding-top: 23px;">
-
-          {% include "breadcrumbs.html" %}
-
-          <div role="main">
-            <div class="section">
-                {% if page.is_homepage %}
-                <h1>User Guide</h1>
-                {% endif %}
-                {% if page and page.title and not page.is_homepage %}
-                <h1>{{ page.title }}</h1>
-                {% endif %}
-
-                {% block content %}
-                {{ page.content }}
-                {% endblock %}
-            </div>
-          </div>
-      {%- block footer %}
-          {% include "footer.html" %}
-      {% endblock %}
+<body class="dm-body dm-guide">
+{#- The skip link passes the site header and, on guide pages, the guide's sidebar too, landing on the page itself -#}
+<a class="dm-skip" href="{% if dm_simple_page %}#main{% else %}#dm-guide-main{% endif %}">Skip to main content</a>
+{% include "header.html" %}
+<main id="main">
+    {%- block page_header %}
+    <div class="dm-page-header">
+        <div class="container-xl">
+            {%- if not (page and page.is_homepage) %}
+            <p class="dm-guide-eyebrow"><a href="{{ nav.homepage.url|url }}">User Guide</a></p>
+            {%- endif %}
+            <h1 class="dm-page-title">{{ dm_title|e }}</h1>
+            {%- if page and page.is_homepage %}
+            <p class="dm-page-intro">Everything you need to run DomainMOD</p>
+            {%- endif %}
         </div>
-      </div>
+    </div>
+    {%- endblock %}
 
-    </section>
+    <div class="container-xl dm-page">
+        {%- if dm_simple_page %}
+        {% block simple_content %}{% endblock %}
+        {%- else %}
+        <div class="dm-guide-layout{% if dm_has_toc %} dm-guide-layout--toc{% endif %}">
+            <nav class="dm-guide-side" aria-label="User Guide">
+                {%- if not dm_search_page %}
+                {% include "searchbox.html" %}
+                {%- endif %}
+                <button class="btn dm-guide-pages-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#dm-guide-pages" aria-controls="dm-guide-pages" aria-expanded="false">
+                    <span><i class="bi bi-journal-text" aria-hidden="true"></i> Pages in This Guide</span><i class="bi bi-chevron-down dm-guide-pages-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="collapse d-lg-block" id="dm-guide-pages">
+                    {% include "nav.html" %}
+                </div>
+            </nav>
 
-  </div>
+            <div class="dm-guide-main" id="dm-guide-main" tabindex="-1">
+                {%- if dm_has_toc %}
+                {#- Below xl, where the table of contents beside the page is hidden, the same list folds away above the
+                    content -#}
+                <details class="dm-guide-toc-compact">
+                    <summary>On This Page</summary>
+                    {% include "toc-list.html" %}
+                </details>
+                {%- endif %}
+                <div class="dm-prose dm-guide-content">
+                    {% block content %}{{ page.content }}{% endblock %}
+                </div>
+                {%- if page and page.edit_url %}
+                {#- As in the old theme, each page links to its source, so a reader can suggest a fix -#}
+                <p class="dm-guide-edit"><a href="{{ page.edit_url }}"><i class="bi bi-github me-1" aria-hidden="true"></i>Edit this page on GitHub</a></p>
+                {%- endif %}
+                {%- if page and (page.previous_page or page.next_page) %}
+                <nav class="dm-guide-pager" aria-label="Previous and next pages">
+                    {%- if page.previous_page %}
+                    <a class="dm-guide-pager-link dm-guide-pager-prev" href="{{ page.previous_page.url|url }}" rel="prev">
+                        <span class="dm-guide-pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous</span>
+                        <span class="dm-guide-pager-title">{{ page.previous_page.title|e }}</span>
+                    </a>
+                    {%- endif %}
+                    {%- if page.next_page %}
+                    <a class="dm-guide-pager-link dm-guide-pager-next" href="{{ page.next_page.url|url }}" rel="next">
+                        <span class="dm-guide-pager-label">Next <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <span class="dm-guide-pager-title">{{ page.next_page.title|e }}</span>
+                    </a>
+                    {%- endif %}
+                </nav>
+                {%- endif %}
+            </div>
 
-  {% include "versions.html" %}
-
-  {%- block scripts %}
-    <script>var base_url = '{{ base_url }}';</script>
-    <script src="{{ 'js/theme.js'|url }}" defer></script>
-    {%- for path in config['extra_javascript'] %}
-      <script src="{{ path|url }}" defer></script>
-    {%- endfor %}
-  {%- endblock %}
-
+            {%- if dm_has_toc %}
+            {% include "toc.html" %}
+            {%- endif %}
+        </div>
+        {%- endif %}
+    </div>
+</main>
+{% include "footer.html" %}
+{#- Plain scripts at the end of the page, run in order: js/guide.js sets the search script's base_url first #}
+<script src="{{ 'vendor/bootstrap/5.3.8/js/bootstrap.bundle.min.js'|url }}"></script>
+<script src="{{ 'js/guide.js'|url }}"></script>
+{%- for script in config.extra_javascript %}
+{#- MkDocs' search script only runs on the search page, so other pages don't start its worker or download the index #}
+{%- if script|string != 'search/main.js' or dm_search_page %}
+{{ script|script_tag }}
+{%- endif %}
+{%- endfor %}
 </body>
 </html>
-{% if page and page.is_homepage %}
-<!--
-MkDocs version : {{ mkdocs_version }}
-Build Date UTC : {{ build_date_utc }}
--->
-{% endif %}

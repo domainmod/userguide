@@ -1,10 +1,8 @@
-# Config options for 'readthedocs' theme
+# The DomainMOD User Guide theme, matching domainmod.org's design (Bootstrap 5.3.8, Bootstrap Icons 1.13.2, and
+# Source Sans 3, all vendored here). No inline scripts or styles anywhere, so it works under a strict CSP.
 
 static_templates:
     - 404.html
 
 include_search_page: true
 search_index_only: false
-
-highlightjs: true
-hljs_languages: []

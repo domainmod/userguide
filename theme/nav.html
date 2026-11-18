@@ -1,22 +1,19 @@
-{%- if nav_item.is_section %}
-    <span class="caption-text">{{ nav_item.title }}</span>
-{%- else %}
-    <a class="{% if nav_item.active%}current{%endif%}" href="{{ nav_item.url|url }}">{{ nav_item.title }}</a>
-{%- endif %}
-
-{%- if nav_item == page or nav_item.children %}
-    <ul class="subnav">
-        {%- if nav_item == page %}
-            {% include 'toc.html' %}
-        {%- endif %}
-        {%- if nav_item.children %}
-            {%- set navlevel = navlevel + 1%}
-            {%- for nav_item in nav_item.children %}
-                <li class="{% if navlevel > 2 %}toctree-l{{ navlevel }}{% endif %}{% if nav_item.active%} current{%endif%}">
-                    {% include 'nav.html' %}
-                </li>
+{#- The page list in the sidebar. The guide's nav is flat today, but sections are shown too, as a heading over their pages. -#}
+<ul class="dm-guide-nav" role="list">
+    {%- for nav_item in nav %}
+    {%- if nav_item.is_section %}
+    <li class="dm-guide-nav-section">
+        <span class="dm-guide-nav-heading">{{ nav_item.title|e }}</span>
+        <ul role="list">
+            {%- for child in nav_item.children %}
+            {%- if not child.is_section %}
+            <li><a href="{{ child.url|url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title|e }}</a></li>
+            {%- endif %}
             {%- endfor %}
-            {%- set navlevel = navlevel - 1%}
-        {%- endif %}
-    </ul>
-{%- endif %}
+        </ul>
+    </li>
+    {%- else %}
+    <li><a href="{{ nav_item.url|url }}"{% if nav_item.active %} aria-current="page"{% endif %}>{{ nav_item.title|e }}</a></li>
+    {%- endif %}
+    {%- endfor %}
+</ul>

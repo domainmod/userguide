@@ -1,27 +1,65 @@
-<footer>
-  {%- block next_prev %}
-  {% if page and page.next_page or page.previous_page %}
-    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
-      {% if page.next_page %}
-        <a href="{{ page.next_page.url|url }}" class="btn btn-neutral float-right" title="{{ page.next_page.title }}">Next&nbsp;&nbsp;<span class="icon icon-circle-arrow-right"></span></a>
-      {% endif %}
-      {% if page.previous_page %}
-        <a href="{{ page.previous_page.url|url }}" class="btn btn-neutral" title="{{ page.previous_page.title }}"><span class="icon icon-circle-arrow-left"></span>&nbsp;&nbsp;Previous</a>
-      {% endif %}
+{#-
+The site footer, the same as domainmod.org's (_includes/layout/site-footer.inc.php): four link columns (stacked on
+phones), then the copyright line and the social links. Every link is absolute, as in the header.
+-#}
+{%- set dm_footer_columns = [
+    ('Product', [
+        ('Download', 'https://domainmod.org/download/'),
+        ('Install with Docker', 'https://domainmod.org/docker/'),
+        ('Upgrade', 'https://domainmod.org/upgrade/'),
+        ('Live Demo', 'https://demo.domainmod.org'),
+        ('Changelog', 'https://domainmod.org/changelog/'),
+    ]),
+    ('Docs', [
+        ('User Guide', 'https://domainmod.org/docs/userguide/'),
+        ('Getting Started', 'https://domainmod.org/docs/userguide/getting-started/'),
+        ('Upgrading', 'https://domainmod.org/docs/userguide/upgrading/'),
+        ('README', 'https://domainmod.org/readme/'),
+        ('FAQ', 'https://domainmod.org/docs/userguide/faq/'),
+    ]),
+    ('Community', [
+        ('Support Portal', 'https://domainmod.org/support/'),
+        ('GitHub', 'https://github.com/domainmod/domainmod'),
+        ('Subscribe', 'https://domainmod.org/subscribe/'),
+        ('RSS', 'https://domainmod.org/rss/'),
+        ('Contribute', 'https://domainmod.org/contribute/'),
+        ('Contributing', 'https://domainmod.org/contributing/'),
+        ('Code of Conduct', 'https://domainmod.org/conduct/'),
+    ]),
+    ('Legal', [
+        ('Privacy', 'https://domainmod.org/privacy/'),
+        ('Terms', 'https://domainmod.org/terms/'),
+        ('License', 'https://domainmod.org/LICENSE'),
+        ('Security', 'https://domainmod.org/security.txt'),
+    ]),
+] %}
+{%- set dm_footer_social = [
+    ('twitter-x', 'X', 'https://x.com/DomainMOD'),
+    ('facebook', 'Facebook', 'https://www.facebook.com/DomainMOD'),
+    ('linkedin', 'LinkedIn', 'https://www.linkedin.com/company/domainmod'),
+    ('reddit', 'Reddit', 'https://www.reddit.com/r/DomainMOD'),
+] %}
+<footer class="dm-footer">
+    <div class="container-xl">
+        <div class="row g-4">
+            {%- for heading, links in dm_footer_columns %}
+            <div class="col-6 col-md-3">
+                <h2 class="dm-footer-heading">{{ heading }}</h2>
+                <ul class="list-unstyled dm-footer-list" role="list">
+                    {%- for label, href in links %}
+                    <li><a href="{{ href }}">{{ label }}</a></li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            {%- endfor %}
+        </div>
+        <div class="dm-footer-bottom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <p class="mb-0">Copyright © 2013-{{ build_date_utc.year }} <a href="https://greg.ca">Greg Chetcuti</a>. DomainMOD is free software under the GPLv3.</p>
+            <ul class="list-unstyled d-flex gap-3 mb-0" role="list">
+                {%- for icon, name, href in dm_footer_social %}
+                <li><a href="{{ href }}" class="dm-social"><i class="bi bi-{{ icon }}" aria-hidden="true"></i><span class="visually-hidden">DomainMOD on {{ name }}</span></a></li>
+                {%- endfor %}
+            </ul>
+        </div>
     </div>
-  {% endif %}
-  {%- endblock %}
-
-  <hr/>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-    {% if config.copyright %}
-      <p>{{ config.copyright }}</p>
-    {% endif %}
-  </div>
-
-  <span style="font-family: 'Verdana', sans-serif; font-size: 12px; font-style: italic;"><a href="https://domainmod.org">DomainMOD</a> is open source software released under the <a href="https://www.gnu.org/licenses/">GNU/GPL License</a>.<BR>
-  Copyright (c) 2010-2026 <a href="https://greg.ca">Greg Chetcuti</a> &lt;greg@chetcuti.com&gt;. All rights reserved.</span>
-
 </footer>
