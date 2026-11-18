@@ -254,6 +254,10 @@
 .dm-guide-eyebrow a {
     color: var(--dm-red-text);
 }
+/* The DomainMOD version the guide is for, muted, on its own on the home page and after the "User Guide" link elsewhere */
+.dm-guide-version {
+    color: var(--dm-site-muted);
+}
 
 /* The layout: one column on phones, the page list and the content from lg up, and the table of contents from xl up */
 .dm-guide-layout {

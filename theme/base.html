@@ -49,8 +49,13 @@ data-base-url on <html>, read by js/guide.js. Templates set these before extendi
     {%- block page_header %}
     <div class="dm-page-header">
         <div class="container-xl">
+            {#- The DomainMOD version this guide is for, from extra.domainmod_version in mkdocs.yml (set at each
+                release's guide step), after the link back to the guide's home on its inner pages -#}
+            {%- set dm_version = config.extra.domainmod_version if config.extra and config.extra.domainmod_version else '' %}
             {%- if not (page and page.is_homepage) %}
-            <p class="dm-guide-eyebrow"><a href="{{ nav.homepage.url|url }}">User Guide</a></p>
+            <p class="dm-guide-eyebrow"><a href="{{ nav.homepage.url|url }}">User Guide</a>{% if dm_version %}<span class="dm-guide-version"> · for DomainMOD {{ dm_version|e }}</span>{% endif %}</p>
+            {%- elif dm_version %}
+            <p class="dm-guide-eyebrow"><span class="dm-guide-version">For DomainMOD {{ dm_version|e }}</span></p>
             {%- endif %}
             <h1 class="dm-page-title">{{ dm_title|e }}</h1>
             {%- if page and page.is_homepage %}

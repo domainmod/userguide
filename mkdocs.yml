@@ -16,6 +16,11 @@ theme:
     search_index_only: false
     static_templates:
         - 404.html
+# The DomainMOD version this guide is for, shown in the title band of the home
+# page and each guide page (not Search or the 404 page). Set at each release's
+# guide step [O].
+extra:
+    domainmod_version: '4.26.0'
 markdown_extensions:
   - admonition
   - markdown_include.include:
