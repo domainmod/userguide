@@ -8,7 +8,7 @@ Regardless of how well testing has gone so far, we always recommended that you p
     CSV imports are refused if PHP's upload folder (upload_tmp_dir) is inside your web root. If you're unsure how to check this, your web hosting provider should be able to assist you.
 
 # Usage
-Once logged into DomainMOD, click **Domains** in the main menu and then click on the **CSV Importer** button. You will then be walked through how to import your domain data using our CSV Import Template.
+Once logged into DomainMOD, click **Domains** in the main menu and then click **CSV Importer** in the menu beside the **Add Domain** button. If you haven't added any domains yet, click **Import from a CSV file instead** on the Domains page (shown before you've added a registrar), or **CSV Importer** in the Dashboard's Getting Started checklist (if you've hidden the checklist, you can turn it back on in **Settings** -> **Display Settings**). You will then be walked through how to import your domain data using our CSV Import Template.
 
 # CSV Import Template
 [Click here](https://domainmod.org/import-template-sample.csv) to download the sample CSV Import Template file.

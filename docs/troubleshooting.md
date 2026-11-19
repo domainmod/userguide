@@ -43,7 +43,7 @@ And if you've installed DomainMOD in the root folder of a domain or subdomain, t
 There was an issue while upgrading and now I can't access DomainMOD
 </h4>
 
-Although we personally haven't see this happen yet, it's definitely possible. This is why we recommend you backup your DomainMOD installation directory and database before upgrading (you did make that backup, right?).
+Although we personally haven't seen this happen yet, it's definitely possible. This is why we recommend you back up your DomainMOD installation directory and database before upgrading (you did make that backup, right?).
 
 Follow these steps to restore your copy of DomainMOD:
 
@@ -57,7 +57,7 @@ Follow these steps to restore your copy of DomainMOD:
     
     /usr/bin/php -f /home/user/www/domainmod/update.php
 
-3. If you receive a notice that your upgrade was **successful**, switch back to your web browser and try to login to DomainMOD. If you're able to login successfully you can ignore the rest of these steps.
+3. If you receive a notice that your upgrade was **successful**, switch back to your web browser and try to log in to DomainMOD. If you're able to log in successfully, you can ignore the rest of these steps.
 
 4. If you receive a notice that your upgrade was **unsuccessful**, keep a record of any error messages that are displayed and proceed to the next step.
 

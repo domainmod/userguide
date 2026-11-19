@@ -28,7 +28,7 @@ If your registrar isn't supported, you can still import your domains with the Do
 ---------
 <h4>How many domains can I manage with DomainMOD?</h4>
 
-Theoretically there's no limit on the number of domains you can manage, it just depends on your server hardware and the settings chosen in DomainMOD. The default settings can handle thousands of domains, and over 10,000 depending on how much information you've chosen to display on the front page, but if things start slowing down you can enable **large mode** to speed things up. Large mode uses a different method for displaying the information on the main domain page, and although it doesn't offer as many of the advanced features as the default settings, it allows you to manage a lot more domains.
+There's no set limit on the number of domains you can manage. It depends on your server hardware. As of v4.26.0, the Domains and SSL Certificates lists load from the server one page at a time (up to 500 rows a page), and sort and search on the server too, so they stay quick even with tens of thousands of domains.
 
 
 <h4>Can I use DomainMOD to sell domains?</h4>
@@ -60,11 +60,11 @@ Also, since you can accomplish pretty much the same thing by exporting your doma
 
 <a name="refresh"></a><h4>Are the domain expiration dates updated automatically using the domain's WHOIS information?</h4> 
 
-Not automatically, but as of v4.25.0 you can refresh a domain whenever you like. On the domain's edit page, click the **Refresh Domain** button, and DomainMOD will look up the domain's current details and update them straight away, listing what changed.
+Not automatically, but as of v4.25.0 you can refresh a domain whenever you like. On the domain's edit page, click the **Refresh** button near the top, and DomainMOD will look up the domain's current details and update them straight away, listing what changed.
 
-If your registrar account uses a supported registrar API with its API details filled in, DomainMOD uses the API, which can update the expiry date, DNS servers, WHOIS privacy, and auto renewal status (some registrars' APIs don't report all of these, and anything not reported is left as it is). Otherwise, or if the API can't be used, DomainMOD uses public RDAP and WHOIS data instead, which only updates the expiry date and DNS servers.
+If your registrar account uses a supported registrar API with its API details filled in, DomainMOD uses the API, which can update the expiry date, DNS servers, WHOIS privacy, and auto-renewal status (some registrars' APIs don't report all of these, and anything not reported is left as it is). Otherwise, or if the API can't be used, DomainMOD uses public RDAP and WHOIS data instead, which only updates the expiry date and DNS servers.
 
-To avoid overloading your registrar and the RDAP and WHOIS servers, there's a short wait between refreshes. Read-only users don't see the Refresh Domain box.
+To avoid overloading your registrar and the RDAP and WHOIS servers, there's a short wait between refreshes. If you've changed the expiry date, DNS servers, WHOIS privacy, auto-renewal, or notes without saving, DomainMOD asks before a refresh replaces your changes. Read-only users don't see the **Refresh** button.
 
 Expiration dates can also be updated one-by-one by editing the domain, or by using the [Bulk Updater](bulk-updater.md).
 

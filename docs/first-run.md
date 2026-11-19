@@ -4,7 +4,7 @@ If you haven't installed DomainMOD yet, please see the [Getting Started](getting
 
 Login
 -----
-The first thing you need to do is login to your new DomainMOD installation. The default username and password are **admin**, and after you login for the first time you'll be prompted to change your password, which you should do immediately.
+The first thing you need to do is log in to your new DomainMOD installation using the administrator username and password you chose during installation.
 
 The admin account that gets created during installation has full control of your DomainMOD installation, so you should store the password in a safe place.
 
@@ -22,7 +22,7 @@ The owner should be whoever owns the registrar account that you're going to add,
 
 1. Click on **Assets** on the main menu.
 
-2. Click on **Account Owners** on the Assets list.
+2. Under **Shared**, click **Account Owners**.
 
 3. Click the **Add Owner** button.
 
@@ -34,7 +34,7 @@ Add A Domain Registrar
 ----------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **Domain Registrars** on the Assets list.
+2. Under **Domains**, click **Registrars**.
 
 3. Click the **Add Registrar** button.
 
@@ -48,7 +48,7 @@ Add A Domain Registrar Account
 ------------------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **Domain Registrar Accounts** on the Assets list.
+2. Under **Domains**, click **Registrar Accounts**.
 
 3. Click the **Add Registrar Account** button.
 

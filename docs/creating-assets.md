@@ -6,7 +6,7 @@ Add An Owner
 ------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **Account Owners** on the Assets list.
+2. Under **Shared**, click **Account Owners**.
 
 3. Click the **Add Owner** button.
 
@@ -18,7 +18,7 @@ Add a Domain Registrar
 ----------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **Domain Registrars** on the Assets list.
+2. Under **Domains**, click **Registrars**.
 
 3. Click the **Add Registrar** button.
 
@@ -32,7 +32,7 @@ Add a Domain Registrar Account
 ------------------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **Domain Registrar Accounts** on the Assets list.
+2. Under **Domains**, click **Registrar Accounts**.
 
 3. Click the **Add Registrar Account** button.
 
@@ -42,7 +42,7 @@ Add an SSL Provider
 -------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **SSL Providers** on the Assets list.
+2. Under **SSL Certificates**, click **Providers**.
 
 3. Click the **Add SSL Provider** button.
 
@@ -54,7 +54,7 @@ Add an SSL Provider Account
 ---------------------------
 1. Click on **Assets** on the main menu.
 
-2. Click on **SSL Provider Accounts** on the Assets list.
+2. Under **SSL Certificates**, click **Provider Accounts**.
 
 3. Click the **Add SSL Account** button.
 

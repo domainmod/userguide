@@ -16,11 +16,11 @@ Usage
 
 1. Click on **Domains** on the main menu.
 
-2. Click the **Add Domains Automatically** button on the Domains page.
+2. Click **Add Domains Automatically** on the Domains page. Once you have domains, it's in the menu beside the **Add Domain** button.
 
 3. Click the **Add Domains Using an API** button.
 
-4. On the dropdown list, choose the registrar account that you would like to import using the Domain Queue.
+4. On the dropdown list, choose the registrar account that you would like to import using the Domain Queue, and click **Next Step**.
 
 5. If requested, paste in a list of the domains you want to add to the Domain Queue. This is not always required, as some domain registrars will retrieve the list of domains from your account automatically.
 
@@ -36,7 +36,7 @@ If DomainMOD doesn't support your registrar's API, you can paste in a list of yo
 
 1. Click on **Domains** on the main menu.
 
-2. Click the **Add Domains Automatically** button on the Domains page.
+2. Click **Add Domains Automatically** on the Domains page. Once you have domains, it's in the menu beside the **Add Domain** button. If you haven't added a registrar and a registrar account yet, click **Add Domains Automatically** in the Dashboard's Getting Started checklist instead (if you've hidden the checklist, you can turn it back on in **Settings** -> **Display Settings**).
 
 3. Click the **Add Domains Without an API** button.
 
@@ -49,7 +49,7 @@ If DomainMOD doesn't support your registrar's API, you can paste in a list of yo
 A registrar that isn't in DomainMOD yet is added for you. Each domain goes into your account at that registrar if you have exactly one, or otherwise into a general account named "RDAP Import", which is created the first time it's needed and used for later imports.
 
 !!! note
-    Neither RDAP nor WHOIS includes a domain's WHOIS privacy or auto renewal status, so both are set to No. You can update them afterwards using the [Bulk Updater](bulk-updater.md).
+    Neither RDAP nor WHOIS includes a domain's WHOIS privacy or auto-renewal status, so both are set to No. You can update them afterwards using the [Bulk Updater](bulk-updater.md).
 
 Some country-code registries (such as .de, .nl, and .au) don't publish expiry dates, so those domains can't be looked up this way. WHOIS lookups also need your server to be able to connect to WHOIS servers on port 43, which some web hosts block. If a domain can't be looked up, it fails in the queue with the reason, and you can finish it by hand with [Fix and Import](#fix).
 
@@ -67,7 +67,7 @@ The domain is added with the creation type "Queue (Edited Manually)", and the Do
 
 Keeping Domains Up To Date
 -----
-Once your domains have been added, you can update a single domain at any time using the **Refresh Domain** box on its edit page. See [Refreshing a Domain](faq.md#refresh) for details.
+Once your domains have been added, you can update a single domain at any time using the **Refresh** button on its edit page. See [Refreshing a Domain](faq.md#refresh) for details.
 
 <a name="apinotes"></a>API Notes
 -----
@@ -107,7 +107,7 @@ GoDaddy only gives API access to accounts it considers eligible, and has at time
 
 For the API Key, create an API token in your Hostinger dashboard (**Dev tools** -> **API** -> **API tokens**). Hostinger API tokens have full access to your Hostinger account, so consider giving the token an expiry date.
 
-Hostinger does not return the Auto Renewal status when retrieving the details of a domain, so all domains imported via the API will have their Auto Renewal status set to No by default.
+Hostinger does not return the Auto-Renewal status when retrieving the details of a domain, so all domains imported via the API will have their Auto-Renewal status set to No by default.
 
 <h4>NameSilo</h4>
 
@@ -133,7 +133,7 @@ When retrieving your list of domains from Porkbun, the current limit is 1,000 do
 
 <h4>ResellerClub</h4>
 
-ResellerClub does not allow users to retrieve a list of their domains via the API, nor do they return the Auto Renewal status when retrieving the details of a domain. All domains imported via the API will have their Auto Renewal status set to No by default.
+ResellerClub does not allow users to retrieve a list of their domains via the API, nor does it return the Auto-Renewal status when retrieving the details of a domain. All domains imported via the API will have their Auto-Renewal status set to No by default.
 
 <h4>SiteHost</h4>
 
@@ -152,7 +152,7 @@ Create a **Domain Registrar** asset, ensuring that you've selected **Namecheap**
 
 [![Domain Registrar](img/domain-queue/domain_registrar.png)](img/domain-queue/domain_registrar.png)
 
-<BR>Create an **IP Address** asset, ensuring that you enter the public IP address of the server that DomainMOD is running on.
+<BR>Create an **IP Address** asset, ensuring that you enter the public IP address that DomainMOD's server uses for outgoing connections (usually the server's own public IP address, unless its traffic goes out through another address).
 
 [![IP Address](img/domain-queue/ip_address.png)](img/domain-queue/ip_address.png)
 

@@ -10,7 +10,7 @@ DomainMOD is a free, open source, self-hosted application for managing your doma
 
 Live Demo
 ---------
-Not sure if DomainMOD is what you're looking for? Don't want to take the time to install it only to find out that it's not? We hate when that happens ourselves, which is why we've setup a live demo so you don't waste your time.
+Not sure if DomainMOD is what you're looking for? Don't want to take the time to install it only to find out that it's not? We hate when that happens ourselves, which is why we've set up a live demo so you don't waste your time.
 
 So go ahead, take the live demo for a test drive before you install: <https://demo.domainmod.org>
 
@@ -60,9 +60,9 @@ If you used Git to retrieve the source code in the previous step, just change to
 
 2. In the '_includes' folder, copy config.SAMPLE.inc.php to config.inc.php and then update config.inc.php to reflect your web server's settings.
 
-3. In a web browser, visit the URL where you just installed DomainMOD, enter the requested information, and then click the Install button. For example, example.com/domainmod/. After a few seconds a message will appear letting you know that the installation was successful.
+3. In a web browser, visit the URL where you just installed DomainMOD, for example example.com/domainmod/, and work through the installer's steps. On **Administrator Account**, choose the username and password you'll sign in with. The password needs at least 8 characters and no more than 72 bytes: letters, numbers, and symbols on a standard English keyboard take one byte each, and characters such as `é` take more. On **Ready to Install**, check your choices and click **Install DomainMOD**. After a few seconds you'll be taken to the sign-in page.
 
-4. Setup the below cron job on your web server.
+4. Set up the below cron job on your web server.
 
 Cron Job
 --------

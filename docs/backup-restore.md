@@ -1,6 +1,6 @@
 As of v4.14, DomainMOD has a Backup & Restore utility. This feature enables you to perform complete backups and restores of your DomainMOD database. This allows you to export your entire system in a single file so that it can easily be backed up and/or restored, which is helpful if you want to perform regular backups of your data, you need to move DomainMOD to a new server, or you want to change your installation method.
 
-This process backs up the data saved in your database. If you also want to save your database connection information, you should backup your /_includes/config.inc.php file.
+This process backs up the data saved in your database. If you also want to save your database connection information, you should back up your /_includes/config.inc.php file.
 
 
 !!! note "Note"
@@ -10,7 +10,7 @@ This process backs up the data saved in your database. If you also want to save 
 
 Backup
 ------
-To backup your DomainMOD database:
+To back up your DomainMOD database:
 
 1. Login to DomainMOD as an administrator
 
@@ -35,7 +35,7 @@ To restore your DomainMOD database:
 
 4. Click the **Restore Entire Database** button
 
-5. Once the restore is complete you will automatically be logged out of DomainMOD. You should now be able to login using the accounts that you just restored.
+5. Once the restore is complete, you will automatically be logged out of DomainMOD. You should now be able to log in using the accounts that you just restored.
 
 Migrating
 ------

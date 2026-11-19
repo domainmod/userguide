@@ -27,7 +27,7 @@ In order to use the Data Warehouse you first need to add your web server(s).
 
 **Adding A Web Server**
 
-1. Click on **Data Warehouse** on the main menu.
+1. Click on **Data Warehouse** on the main menu. If the introduction page appears, click **Proceed to the Data Warehouse**.
 
 2. Click the **Manage Servers** button.
 
@@ -66,8 +66,8 @@ Building The Data Warehouse
 ---------------------------
 Once you've added your web server(s), building your Data Warehouse is just a couple clicks away.
 
-1. Click on **Data Warehouse** on the main menu.
+1. Click on **Data Warehouse** on the main menu. If the introduction page appears, click **Proceed to the Data Warehouse**.
 
 2. Click the **Rebuild DW** button.
 
-At this point your browser will build the Data Warehouse, which may take some time, and depending on how much data you have stored on your web server this process may timeout. Instead of building the Data Warehouse manually like this, we recommend that you setup the [cron job](getting-started.md#cron-job) that comes with DomainMOD, which will completely automate your Data Warehouse builds. 
+Once you confirm, DomainMOD will build the Data Warehouse, which may take some time. Depending on how much data you have stored on your web server, this process may time out. Instead of building the Data Warehouse manually like this, we recommend that you set up the [cron job](getting-started.md#cron-job) that comes with DomainMOD, which will completely automate your Data Warehouse builds.
