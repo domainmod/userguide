@@ -90,14 +90,8 @@ The individual or company responsible for the specific domain category.
 Any notes you have for the domain's category.  
 
 ### Web Hosting Provider Fields
-**hosting_provider**  
-The name of this domain's web hosting provider.
-
-**hosting_provider_url**  
-The URL of the domain's web hosting provider.  
-
-**hosting_provider_notes**  
-Any notes you have for this domain's web hosting provider.  
+**hosting_provider**, **hosting_provider_url**, **hosting_provider_notes**  
+As of v4.27.0, these columns are ignored, but they're kept so that older files still import. After importing, you can link your domains to a [hosting service](hosting.md) with the [Bulk Updater](bulk-updater.md).
 
 ### Domain Registrar Fields
 **registrar_name**  

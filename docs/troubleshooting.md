@@ -100,9 +100,9 @@ I'm trying to import data using the Domain Queue, but everything is stuck on "Pr
 
 In case there's an issue with the cron job you can also try triggering the queue manually. Go to *Administration -> Task Scheduler*, and then beside "Domain Queue Processing" click the "run now" link (this may take a bit of time to run). Then go back to the queue and see if anything has changed.
 
-If that doesn't work you can try clearing the queue items that are currently processing by going to *Administration -> Maintenance*, and then clicking on "Clear Queue Processing". Now try the last suggestion again to see if running the queue manually through the Task Scheduler helps.
+If that doesn't work you can try clearing the queue items that are currently processing by going to *Administration -> Cleanup*, and then clicking on "Clear Queue Processing". Now try the last suggestion again to see if running the queue manually through the Task Scheduler helps.
 
-If that still doesn't do it go to *Administration -> Maintenance*, and then click on "Clear Queues". This will completely clear out the queue. Now try retrieving your data again using the Domain Queue.
+If that still doesn't do it go to *Administration -> Cleanup*, and then click on "Clear Queues". This deletes every list and domain in the Domain Queue, whatever their status (the SSL Queue isn't affected). Now try retrieving your data again using the Domain Queue.
 
 <a name="dwprop"></a><h4>
 I've setup the Data Warehouse within DomainMOD, but none of my changes propagate to my web server
@@ -160,7 +160,32 @@ This is usually caused by a currency converter that's experiencing downtime. You
 
 3. Click the **Update System Settings** button. 
 
-After the Currency Converter source has been changed you can force a currency conversion update by going to *Administration -> Task Scheduler*, and then clicking the "run now" link beside "Update Conversion Rates".
+After the Currency Converter source has been changed you can force a currency conversion update by going to *Administration -> Task Scheduler*, and then clicking the "run now" link beside "Update Conversion Rates". As of v4.27.0, you can also click **Update Conversion Rates** under **Maintenance** on the main menu, which updates only your own rates.
+
+<a name="smtpnone"></a><h4>
+I want to send email through a local mail relay that has no encryption and no sign-in
+</h4>
+
+As of v4.27.0, go to **Administration** -> **System Settings**, turn on **Use SMTP Server?**, and enter the relay's **SMTP Server** and **SMTP Server Port**, and the **SMTP Email Address** to send from. Choose **None** for **SMTP Server Protocol**, and leave **SMTP Username** and **SMTP Password** blank (tick **Remove the saved value** if a password is saved), then click **Update System Settings**. Only use **None** for a server like this. Any other SMTP server should use TLS or SSL.
+
+<a name="timezonedata"></a><h4>
+Times in my region are an hour off  
+System Information says my time zone data is out of date
+</h4>
+
+Outdated PHP time zone data can make times appear an hour off in regions that recently changed their rules. As of v4.27.0, **Administration** -> **System Information** shows the **PHP Time Zone Database** version and warns you when it's older than DomainMOD expects. To fix it, update PHP or add the latest `timezonedb` PHP extension. If you can't do this yourself, your web hosting provider should be able to assist you.
+
+<a name="tempfolder"></a><h4>
+DomainMOD says it can't write to its temp folder, and restores are turned off
+</h4>
+
+As of v4.27.0, the web server needs to be able to write to DomainMOD's 'temp' folder and the files in it, including temp/restore.lock. DomainMOD keeps working without it, but restores stay turned off until it can. Give the user PHP runs as for your web server write access to the folder (see [Installing](getting-started.md#installing)), and if your cron job runs as a different user, give that user write access too.
+
+<a name="exportincomplete"></a><h4>
+My export ends with a row saying it's incomplete
+</h4>
+
+That row means the export stopped early because of an error, so the file is missing data. As of v4.27.0, exports are written out as they're read, which lets very large exports work. Try the export again, and if it keeps happening, turn on **Debugging Mode** (see [Debugging](#debugging)) and check the **Debug Log** and your PHP error log.
 
 <BR>Debugging
 -------------

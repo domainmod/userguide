@@ -12,7 +12,7 @@ Usage
 -----
 
 !!! warning "Requirement"
-    In order to use the Domain Queue you must first setup the [cron job](getting-started.md#cron-job) that comes with DomainMOD.
+    In order to use the Domain Queue you must first set up the [cron job](getting-started.md#cron-job) that comes with DomainMOD.
 
 1. Click on **Domains** on the main menu.
 
@@ -26,7 +26,7 @@ Usage
 
 6. Click the **Add Domains** button.
 
-7. You will now be taken to the Domain Queue page, where you can see the status of your domain imports. You can also access the Domain Queue by clicking on **Queue** on the main menu (this menu option is only available when you have domains being processed in the queue).
+7. You will now be taken to the Import Queue page, where you can see the status of your domain imports. You can also open it by clicking **Import Queue** on the main menu (this menu option is only shown while the Domain Queue or the SSL Queue has entries). As of v4.27.0, the page also shows the [SSL Queue](ssl-queue.md).
 
 8. Once all of your imports have completed you can click the **Clear Completed** button in order to clear the queue.
 
@@ -36,7 +36,7 @@ If DomainMOD doesn't support your registrar's API, you can paste in a list of yo
 
 1. Click on **Domains** on the main menu.
 
-2. Click **Add Domains Automatically** on the Domains page. Once you have domains, it's in the menu beside the **Add Domain** button. If you haven't added a registrar and a registrar account yet, click **Add Domains Automatically** in the Dashboard's Getting Started checklist instead (if you've hidden the checklist, you can turn it back on in **Settings** -> **Display Settings**).
+2. Click **Add Domains Automatically** on the Domains page. Once you have domains, it's in the menu beside the **Add Domain** button. If you haven't added a registrar and a registrar account yet, it can add them for you.
 
 3. Click the **Add Domains Without an API** button.
 
@@ -44,7 +44,7 @@ If DomainMOD doesn't support your registrar's API, you can paste in a list of yo
 
 5. Paste in your list of domains, one per line (up to 1,000 at a time).
 
-6. Click the **Add Domains** button, and you'll be taken to the Domain Queue page, where you can follow the progress of your imports.
+6. Click the **Add Domains** button, and you'll be taken to the Import Queue page, where you can follow the progress of your imports.
 
 A registrar that isn't in DomainMOD yet is added for you. Each domain goes into your account at that registrar if you have exactly one, or otherwise into a general account named "RDAP Import", which is created the first time it's needed and used for later imports.
 
@@ -67,7 +67,7 @@ The domain is added with the creation type "Queue (Edited Manually)", and the Do
 
 Keeping Domains Up To Date
 -----
-Once your domains have been added, you can update a single domain at any time using the **Refresh** button on its edit page. See [Refreshing a Domain](faq.md#refresh) for details.
+Once your domains have been added, you can update a single domain at any time using the **Refresh** button on its edit page. See [Refreshing Domains](refreshing-domains.md) for details.
 
 <a name="apinotes"></a>API Notes
 -----
@@ -84,6 +84,12 @@ A Cloudflare registrar account uses the following fields:
 <h4>DreamHost</h4>
 
 DreamHost does not currently allow the WHOIS privacy status of a domain to be retrieved via their API, so all domains added to the Domain Queue from a DreamHost account will have their WHOIS privacy status set to No by default.
+
+<h4>Dynadot</h4>
+
+You'll find the API Key and API Secret under **Tools** -> **API** in your Dynadot account. As of v4.27.0, a registrar account with an API Secret uses Dynadot's current API. Without one, DomainMOD uses Dynadot's legacy API, which Dynadot plans to retire, so add the API Secret soon. The same API Key works for both.
+
+If you restrict API access by IP address at Dynadot, add your server's IP address to the allowed list.
 
 <h4>Freenom</h4>
 

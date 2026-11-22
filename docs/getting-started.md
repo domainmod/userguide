@@ -6,7 +6,7 @@ Source Code: <https://domainmod.org/source/>
 
 About
 -----
-DomainMOD is a free, open source, self-hosted application for managing your domains, SSL certificates, web hosting, and other internet assets in one place. DomainMOD also includes a Data Warehouse framework that allows you to import your web server data so that you can view, export, and report on your live data. Currently the Data Warehouse only supports web servers running WHM/cPanel.
+DomainMOD is a free, open source, self-hosted application for managing your domains, hosting services, SSL certificates, and other internet assets in one place. DomainMOD also includes a Data Warehouse framework that allows you to import your web server data so that you can view, export, and report on your live data. Currently the Data Warehouse only supports web servers running WHM/cPanel.
 
 Live Demo
 ---------
@@ -19,26 +19,27 @@ Requirements
 **Software**: PHP 8.2-8.5, MariaDB 10.4-12.3 or MySQL 5.7-9.7  
 **PHP Extensions**: PDO (MariaDB/MySQL), cURL, OpenSSL, gettext, MySQLi  
 **PHP Settings**: allow_url_fopen  
+**Folders**: the web server can write to the 'temp' folder  
 
 Downloading
 -----------
 There are currently four options for downloading DomainMOD.
 
-**Option #1 -- Using Docker**
+<span id="docker"></span>**Option #1 -- Using Docker**
 
 Please see our official DomainMOD container on Docker Hub for more information: <https://hub.docker.com/r/domainmod/domainmod>
 
-**Option #2 -- Downloading a .zip file**  
+<span id="zip"></span>**Option #2 -- Downloading a .zip file**  
 
 Visit the following URL to download DomainMOD in a .zip file: <https://domainmod.org/download/>
 
-**Option #3 -- Using Git**  
+<span id="git"></span>**Option #3 -- Using Git**  
 
 To download using Git, change to the directory that will hold DomainMOD and run the following command, which puts it in a new `domainmod` folder there (this download option requires that you have Git installed on your server):
 
     git clone https://github.com/domainmod/domainmod.git
 
-**Option #4 -- Installing via Softaculous**  
+<span id="softaculous"></span>**Option #4 -- Installing via Softaculous**  
 
 Softaculous is the web hosting industry's leading software auto-installer, and it has helped millions of users install applications with a few clicks of a mouse. Softaculous easily integrates into the leading control panels like cPanel, Plesk, DirectAdmin, InterWorx, H-Sphere, and more. Check your hosting control panel or contact your web host if you're not sure if they offer Softaculous.
 
@@ -58,24 +59,37 @@ If you used Git to retrieve the source code in the previous step, just change to
 
 1. Create a MySQL database that will be used to store DomainMOD's data.
 
-2. In the '_includes' folder, copy config.SAMPLE.inc.php to config.inc.php and then update config.inc.php to reflect your web server's settings.
+2. In the '_includes' folder, copy config.SAMPLE.inc.php to config.inc.php and then update config.inc.php to reflect your web server's settings (including the recommended `$secret_key` for MFA).
 
-3. In a web browser, visit the URL where you just installed DomainMOD, for example example.com/domainmod/, and work through the installer's steps. On **Administrator Account**, choose the username and password you'll sign in with. The password needs at least 8 characters and no more than 72 bytes: letters, numbers, and symbols on a standard English keyboard take one byte each, and characters such as `é` take more. On **Ready to Install**, check your choices and click **Install DomainMOD**. After a few seconds you'll be taken to the sign-in page.
+3. Make sure the web server can write to the 'temp' folder and the files in it, or restores are turned off. If your cron job runs as a different user, give both users write access to the folder.
 
-4. Set up the below cron job on your web server.
+4. In a web browser, visit the URL where you installed DomainMOD (for example, example.com/domainmod/) and work through the installer. When it's done, you'll be taken to the sign-in page.
+
+5. Set up the cron job below on your web server.
+
+**The Secret Key**  
+`$secret_key` is a long random value that DomainMOD uses to encrypt each user's MFA secret. It's best to set it when you install, before anyone turns on MFA. See [Security and MFA](security.md#for-administrators) for details.
+
+**The 'temp' Folder**  
+DomainMOD keeps its restore lock and its lookup caches in the 'temp' folder, and restores are turned off until the web server can write to the folder and its restore.lock file. For example, if your web server runs PHP as www-data, run `sudo chown -R www-data temp` from the folder you installed DomainMOD in, and set up the cron job to run as www-data too.
+
+**The Installer**  
+On **Administrator Account**, choose the username and password you'll sign in with. The password needs at least 8 characters and no more than 72 bytes: letters, numbers, and symbols on a standard English keyboard take one byte each, and characters such as `é` take more. On **Ready to Install**, check your choices and click **Install DomainMOD**.
 
 Cron Job
 --------
-DomainMOD includes a Task Scheduler that allows you to run various system jobs at specified times, which helps keep your DomainMOD installation up-to-date and running smoothly, as well as notifies you of important information, such as emailing you to let you know about upcoming Domain & SSL Certificate expirations.
+DomainMOD includes a Task Scheduler that allows you to run various system jobs at specified times, which helps keep your DomainMOD installation up-to-date and running smoothly, as well as notifies you of important information, such as emailing you to let you know about upcoming domain, hosting service, and SSL certificate renewals.
 
-The Task Scheduler is very powerful, and it enables features that you otherwise wouldn't be able to use, but in order for it to function you need to schedule the below cron job to run on your web server. Once the cron job is setup to run, the Task Scheduler will be live.
+The Task Scheduler is very powerful, and it enables features that you otherwise wouldn't be able to use, but in order for it to function you need to schedule the below cron job to run on your web server. Once the cron job is set up to run, the Task Scheduler will be live.
 
-If you installed DomainMOD using Docker, the cron job will be setup and running automatically within the container, so there's nothing you need to setup manually.
+If you installed DomainMOD using Docker, the cron job will be set up and running automatically within the container, so there's nothing you need to set up manually.
 
 Filename: /cron.php
 
 !!! note
     This file should be executed every 10 minutes.
+
+If your cron job runs cron.php from the command line, the simplest setup is to run it as the same user PHP runs as for your web server, so both can write to DomainMOD's 'temp' folder.
 
 <a name="task-scheduler-key"></a>**Task Scheduler Key (Optional)**
 
@@ -100,7 +114,7 @@ Although we've done our best to secure DomainMOD, unfortunately there are many f
 5. Do not store your account passwords or API keys in DomainMOD. Although the ability to save this information exists, **use it at your own risk**. This information is fairly secure if you run DomainMOD on your local computer, but there's a much higher risk of someone gaining access to it if you host the site on a server that is accessible to the outside world.
 
     !!! danger "Warning"
-        Saving your API keys (and other relevant API connection information) in DomainMOD is necessary if you want to use the Domain Queue with your registrar's API, however we recommend that you only save this information temporarily while you're using the Domain Queue, and that you remove it as soon as you're done.
+        Saving your API keys (and other relevant API connection information) in DomainMOD is necessary if you want to use your registrar's API to import domains through the Domain Queue or to refresh them (the Refresh button and the Refresh Domains task). Imports and refreshes using RDAP and WHOIS don't need them, but they can't read WHOIS privacy or auto renewal. If you don't need those, we recommend that you only save this information while you're using the Domain Queue, and that you remove it as soon as you're done.
 
 6. Do not host DomainMOD on a public website or on an easy-to-guess URL.
 
@@ -109,6 +123,8 @@ Although we've done our best to secure DomainMOD, unfortunately there are many f
 7. Do not give the URL to anyone who does not need to access DomainMOD. You should treat the URL like a password.
 
 8. Always use the most up-to-date version of DomainMOD. This will help protect you from any security vulnerabilities that are found and fixed.
+
+9. Turn on multi-factor authentication (MFA) for your account, and consider requiring it for every user. See [Security and MFA](security.md) for details.
 
 First Run
 ---------

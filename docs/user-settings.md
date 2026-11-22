@@ -1,0 +1,25 @@
+Each user has their own settings. Click **Settings** on the main menu to find them.
+
+User Profile
+------------
+Your name, email address, language, currency, and time zone, and whether you get the expiration emails for domains, hosting services, and SSL certificates.
+
+As of v4.26.0, Arabic, Persian, and Urdu are shown with a full right-to-left layout.
+
+Display Settings
+----------------
+How many items each list shows per page, which columns and custom fields the Domains, Hosting, and SSL Certificates pages show, whether inactive assets are shown, and whether the Dashboard shows the [Getting Started checklist](dashboard.md#the-getting-started-checklist).
+
+**Color Mode** sets how DomainMOD looks: **Light**, **Dark**, or **Auto**, which follows your system setting. You can also change it from the top bar. As of v4.26.0, new users start in Auto.
+
+User Defaults
+-------------
+The assets that are chosen for you when you add a domain, hosting service, or SSL certificate, such as the registrar account, hosting account, or category.
+
+Security
+--------
+Your password and multi-factor authentication. See [Security and MFA](security.md).
+
+Installing DomainMOD as an App
+------------------------------
+As of v4.26.0, when you reach DomainMOD over HTTPS, you can install it as an app from your web browser (for example, with **Install** in the address bar or the browser's menu). It then opens in its own window, and shows an offline page when it can't reach your server.

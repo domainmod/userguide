@@ -34,7 +34,7 @@ Add A Domain Registrar
 ----------------------
 1. Click on **Assets** on the main menu.
 
-2. Under **Domains**, click **Registrars**.
+2. Under **Domains**, click **Domain Registrars**.
 
 3. Click the **Add Registrar** button.
 
@@ -48,7 +48,7 @@ Add A Domain Registrar Account
 ------------------------------
 1. Click on **Assets** on the main menu.
 
-2. Under **Domains**, click **Registrar Accounts**.
+2. Under **Domains**, click **Domain Registrar Accounts**.
 
 3. Click the **Add Registrar Account** button.
 

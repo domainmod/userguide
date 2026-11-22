@@ -28,7 +28,7 @@ If your registrar isn't supported, you can still import your domains with the Do
 ---------
 <h4>How many domains can I manage with DomainMOD?</h4>
 
-There's no set limit on the number of domains you can manage. It depends on your server hardware. As of v4.26.0, the Domains and SSL Certificates lists load from the server one page at a time (up to 500 rows a page), and sort and search on the server too, so they stay quick even with tens of thousands of domains.
+There's no set limit on the number of domains you can manage. It depends on your server hardware. As of v4.26.0, the Domains and SSL Certificates lists (and, as of v4.27.0, the Hosting list) load from the server one page at a time (up to 500 rows a page), and sort and search on the server too, so they stay quick even with tens of thousands of domains.
 
 
 <h4>Can I use DomainMOD to sell domains?</h4>
@@ -50,21 +50,12 @@ Although this is not a standard field, you can use [Custom Fields](administratio
 
 <h4>Is it possible to display the custom fields I've created on the main domain page as a column?</h4>
 
-This is something we're still investigating, as we realize how helpful this feature would be for some people, however if it happens it's probably going to be a while still. Although on the surface it seems like it may be pretty easy to implement, there's actually quite a bit to it and it's going to take quite a bit of work.
-
-Also, since you can accomplish pretty much the same thing by exporting your domain list and sorting the exported data in something like excel (since it includes all of your custom fields), implementing this within the UI is not very high on the priority list.
-
-!!! note
-    As of v4.13, you can now display your Custom Fields on the main domain page.
+Yes. As of v4.13, you can choose which custom fields to show as columns in **Settings** -> **Display Settings**, and the same goes for the SSL Certificates page (and, as of v4.27.0, the Hosting page).
 
 
-<a name="refresh"></a><h4>Are the domain expiration dates updated automatically using the domain's WHOIS information?</h4> 
+<a name="refresh"></a><h4>Are the domain expiration dates updated automatically?</h4> 
 
-Not automatically, but as of v4.25.0 you can refresh a domain whenever you like. On the domain's edit page, click the **Refresh** button near the top, and DomainMOD will look up the domain's current details and update them straight away, listing what changed.
-
-If your registrar account uses a supported registrar API with its API details filled in, DomainMOD uses the API, which can update the expiry date, DNS servers, WHOIS privacy, and auto-renewal status (some registrars' APIs don't report all of these, and anything not reported is left as it is). Otherwise, or if the API can't be used, DomainMOD uses public RDAP and WHOIS data instead, which only updates the expiry date and DNS servers.
-
-To avoid overloading your registrar and the RDAP and WHOIS servers, there's a short wait between refreshes. If you've changed the expiry date, DNS servers, WHOIS privacy, auto-renewal, or notes without saving, DomainMOD asks before a refresh replaces your changes. Read-only users don't see the **Refresh** button.
+Yes, as of v4.27.0, once an administrator enables the **Refresh Domains** task in the Task Scheduler. You can also refresh a single domain whenever you like by clicking the **Refresh** button on its edit page. See [Refreshing Domains](refreshing-domains.md) for details.
 
 Expiration dates can also be updated one-by-one by editing the domain, or by using the [Bulk Updater](bulk-updater.md).
 
@@ -87,6 +78,6 @@ So although registry support may happen at *some* point, it's not currently very
 
 <h4>Is it possible to encrypt the data stored in DomainMOD?</h4>
 
-It's not currently possible to encrypt the data in the database, however it's something we're hoping to implement in some way in the future. Based on our research it wouldn't be a small task to implement, and unfortunately, all things considered, it's just not one of the top priorities at the moment. Adding encryption would also create quite a few challenges with some features we have planned for the future.
+Not all of it. As of v4.27.0, DomainMOD can encrypt each user's MFA secret if you set a secret key (see [Security and MFA](security.md#for-administrators)), and if your database is on another server, the connection to it can be encrypted (see [Encrypted Database Connections](database-encryption.md)). The rest of the data in the database isn't encrypted, so keep the database and its backups safe.
 
 For more information regarding the security of DomainMOD, please see [Security](getting-started.md#security) in the Getting Started section.

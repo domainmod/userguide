@@ -27,7 +27,7 @@ In order to use the Data Warehouse you first need to add your web server(s).
 
 **Adding A Web Server**
 
-1. Click on **Data Warehouse** on the main menu. If the introduction page appears, click **Proceed to the Data Warehouse**.
+1. Navigate to **Administration** -> **Data Warehouse**. If the introduction page appears, click **Proceed to the Data Warehouse**.
 
 2. Click the **Manage Servers** button.
 
@@ -66,7 +66,7 @@ Building The Data Warehouse
 ---------------------------
 Once you've added your web server(s), building your Data Warehouse is just a couple clicks away.
 
-1. Click on **Data Warehouse** on the main menu. If the introduction page appears, click **Proceed to the Data Warehouse**.
+1. Navigate to **Administration** -> **Data Warehouse**. If the introduction page appears, click **Proceed to the Data Warehouse**.
 
 2. Click the **Rebuild DW** button.
 

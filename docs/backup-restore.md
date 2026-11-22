@@ -37,6 +37,16 @@ To restore your DomainMOD database:
 
 5. Once the restore is complete, you will automatically be logged out of DomainMOD. You should now be able to log in using the accounts that you just restored.
 
+As of v4.27.0, restores need DomainMOD's temp folder to be writable by the web server. When you restore a backup, the [Change History](change-history.md#restores) becomes the backup's own.
+
+**If a Restore Doesn't Finish**  
+If a restore stops part-way (for example, if the server times out), DomainMOD stays closed until it's finished. An administrator can open **Administration** -> **Backup & Restore** and click **Finish Restore**, or run `php restore.php --recover` in DomainMOD's folder on the server, as the web server's user (use this if you can't sign in). The cron job can also finish it when it runs cron.php from the command line or with a [Task Scheduler Key](getting-started.md#task-scheduler-key), and then logs any warning in the server's error log. Finishing a restore doesn't redo the import, so if DomainMOD or the error log says the database may be partly restored, restore a complete backup before going on.
+
+**Restoring a Large Backup**  
+If a backup is too large to upload, you can restore it on the server instead. Keep the backup file in a private folder outside your web root. Stop the cron job, then run this in DomainMOD's folder as the web server's user. `--temp-dir` is a private folder outside your web root that the web server's user can write to, where a copy of the backup is kept during the restore. Start the cron job again once the restore has finished.
+
+    php restore.php /path/to/private/folder/domainmod-backup.sql --temp-dir=/path/to/private/folder
+
 Migrating
 ------
 {!_migrating.md!}
