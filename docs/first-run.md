@@ -2,17 +2,29 @@ If you've just finished installing DomainMOD and are wondering how to start usin
 
 If you haven't installed DomainMOD yet, please see the [Getting Started](getting-started.md) section.
 
-Login
------
-The first thing you need to do is log in to your new DomainMOD installation using the administrator username and password you chose during installation.
+<a name="login"></a>Sign In
+-------
+The first thing you need to do is sign in to your new DomainMOD installation using the administrator username and password you chose during installation.
 
 The admin account that gets created during installation has full control of your DomainMOD installation, so you should store the password in a safe place.
 
+Once you've signed in, the Dashboard shows a [Getting Started checklist](dashboard.md#the-getting-started-checklist) that walks you through the main steps on this page. It checks off the setup steps as you complete them, and goes away once you've added your first domain, hosting service, or SSL certificate.
+
+Check Your Settings
+-------------------
+Before you add anything, take a minute to check a few settings:
+
+- **Your own settings:** in **Settings** -> **User Profile**, check your currency and time zone. The installer subscribes you to the expiration email, which reminds you about upcoming renewals, so turn it off there if you'd rather not get it. See [User Settings](user-settings.md).
+
+- **System Settings:** in **Administration** -> **System Settings**, check the system email address, set up an SMTP server if your web server can't send email itself, and set **Expiration Days to Display**, the number of days of upcoming renewals the expiration email covers.
+
+- **Task Scheduler:** once your [cron job](getting-started.md#cron-job) is running, look through the tasks in **Administration** -> **Task Scheduler**. **Refresh Domains** is off by default. Once it's on, it checks your live domains' details, such as their expiry dates and DNS servers, and updates them when it finds changes. See the [Task Scheduler](administration.md#task-scheduler) section.
+
 Assets
 ------
-After you've logged in you'll need to add a couple pieces of information to the system before you can start adding your domains. We'll refer to these pieces of information as Assets, and they're the building blocks of DomainMOD. Assets include things like the domain registrars that you use, your domain registrar accounts, the categories you want to use for grouping similar domains, and so on.
+After you've signed in, you'll need to add a couple of pieces of information to the system before you can start adding your domains. We'll refer to these pieces of information as Assets, and they're the building blocks of DomainMOD. Assets include things like the domain registrars that you use, your domain registrar accounts, the categories you want to use for grouping similar domains, and so on.
 
-Since every domain must have an owner and belong to a domain registrar and domain registrar account, these are the first Assets that you'll need to add to DomainMOD. The easiest way to proceed with the next steps is to think of one of your domain registrar accounts and use its details as you walk through the below sections. 
+Since every domain must have an owner and belong to a domain registrar and domain registrar account, these are the first Assets that you'll need to add to DomainMOD. The easiest way to proceed with the next steps is to think of one of your domain registrar accounts and use its details as you walk through the below sections. If you'll be adding your domains with the Domain Queue without an API, using RDAP or WHOIS, it can add your registrars and registrar accounts for you instead (see [Start Adding Domains](#start-adding-domains)).
 
 Add An Owner
 ------------
@@ -61,6 +73,12 @@ Add A Domain Registrar Account
 
 6. Click the **Add Registrar Account** button.
 
+Domain Fees
+-----------
+Each domain's cost comes from its registrar's fee for its TLD. The first time you add a domain with a TLD that has no fee at its registrar, DomainMOD asks you to add the fee, and the domain stays off the Domains list until you do. The fees still to add are listed in the **Missing Fees** section of **Assets** -> **Domain Fees**. If you don't want to track costs, the missing fees notice also has a link to set every missing fee to 0 at once.
+
 Start Adding Domains
 --------------------
-Congratulations, you've now added all of the required Assets to DomainMOD and you're ready to [start adding your domains](adding-domains.md)!
+Congratulations, once you've added these Assets (or chosen to let the Domain Queue add them), you're ready to [start adding your domains](adding-domains.md)!
+
+If your registrar has an API that DomainMOD supports, the [Domain Queue](domain-queue.md) is usually the fastest way to add them, since it looks up each domain's details for you. It can also [add domains without an API](domain-queue.md#rdap), using public RDAP data (or WHOIS where there's no RDAP), and add their registrars and registrar accounts for you. The Domain Queue is processed by the Task Scheduler, so make sure your [cron job](getting-started.md#cron-job) is running first (if you installed DomainMOD using Docker, it already is). To track your hosting services as well, add their providers and accounts as described in [Creating Assets](creating-assets.md), then see [Hosting](hosting.md). For SSL certificates, the [SSL Queue](ssl-queue.md) reads each site's certificate and can add its provider and account for you.

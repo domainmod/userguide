@@ -45,7 +45,7 @@ Softaculous is the web hosting industry's leading software auto-installer, and i
 
 To install DomainMOD simply open Softaculous, use the search feature to find DomainMOD, and then click the "Install Now" button. After you answer a few questions about your installation Softaculous will do the rest.
 
-More Information: <http://www.softaculous.com/softaculous/apps/others/DomainMOD/>
+More Information: <https://www.softaculous.com/softaculous/apps/others/DomainMOD/>
 
 Installing
 ----------
@@ -74,6 +74,8 @@ If you used Git to retrieve the source code in the previous step, just change to
 DomainMOD keeps its restore lock and its lookup caches in the 'temp' folder, and restores are turned off until the web server can write to the folder and its restore.lock file. For example, if your web server runs PHP as www-data, run `sudo chown -R www-data temp` from the folder you installed DomainMOD in, and set up the cron job to run as www-data too.
 
 **The Installer**  
+The installer has seven steps: **Language**, **Software Requirements**, **Currency**, **Time Zone**, **Administrator Account**, **System Email**, and **Ready to Install**. **Software Requirements** checks your server's PHP version, extensions, and settings, and its database version. The currency and time zone you pick are saved as your own, which you can change later in your user settings, and the system email address is used for the emails DomainMOD sends, such as expiration emails.
+
 On **Administrator Account**, choose the username and password you'll sign in with. The password needs at least 8 characters and no more than 72 bytes: letters, numbers, and symbols on a standard English keyboard take one byte each, and characters such as `é` take more. On **Ready to Install**, check your choices and click **Install DomainMOD**.
 
 Cron Job
