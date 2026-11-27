@@ -18,7 +18,7 @@ Before you add anything, take a minute to check a few settings:
 
 - **System Settings:** in **Administration** -> **System Settings**, check the system email address, set up an SMTP server if your web server can't send email itself, and set **Expiration Days to Display**, the number of days of upcoming renewals the expiration email covers.
 
-- **Task Scheduler:** once your [cron job](getting-started.md#cron-job) is running, look through the tasks in **Administration** -> **Task Scheduler**. **Refresh Domains** is on by default, and it checks your live domains' details, such as their expiry dates and DNS servers, and updates them when it finds changes. Turn it off there if you'd rather DomainMOD didn't contact registries and registrars on a schedule. See the [Task Scheduler](administration.md#task-scheduler) section.
+- **Task Scheduler:** once your [cron job](getting-started.md#cron-job) is running, look through the tasks in **Administration** -> **Task Scheduler**. **Refresh Domains** is on by default, and it checks your live domains' details, such as their expiry dates and DNS servers, and updates them when it finds changes. Turn it off there if you'd rather DomainMOD didn't contact registries and registrars on a schedule. **Refresh SSL Certificates** is on by default too, and keeps your SSL certificates' expiry dates current. **Find Missing SSL Certificates**, which adds your domains' SSL certificates that aren't in DomainMOD yet, is off until you turn it on. See the [Task Scheduler](administration.md#task-scheduler) section.
 
 Assets
 ------
