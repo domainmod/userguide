@@ -127,11 +127,13 @@ When retrieving the details of a specific domain via the API, **Inactive** and *
 
 An OVH registrar account uses the following fields:
 
-**API Key**: your OVH Application Key.  
-**API Secret**: your Application Secret.  
-**Account ID**: your Consumer Key.
+**API Key**: your OVH Application Key  
+**API Secret**: your Application Secret  
+**Account ID**: your Consumer Key
 
 Create all three on the key page for your OVH region ([Europe](https://eu.api.ovh.com/createToken/), [Canada](https://ca.api.ovh.com/createToken/), or [US](https://api.us.ovhcloud.com/createToken/)), with two read-only rights: **GET /domain** and **GET /domain/\***.
+
+As of v4.28.0, once your Consumer Key is saved, the registrar account's edit page doesn't show it, just as it doesn't show the API Key and API Secret. Leave the **Account ID** field empty, without ticking **Remove the saved value**, to keep the saved key.
 
 <h4>Porkbun</h4>
 
