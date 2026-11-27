@@ -30,7 +30,7 @@ Each domain's **Stage** comes from its latest check:
 - **Pending delete**: the domain is about to be deleted, and usually can't be restored
 - **Not registered**: the registry returned no record for the domain. It may be available, or it may be reserved, blocked, or offered at a premium price, so check with a registrar.
 
-A change into or out of **Not registered** is only recorded once a second lookup, about 15 minutes later, agrees with the first. Until then, the stage is **Checking** (for a new domain) or **Checking again**, and the domain's edit page says when the second lookup is due. The exception is a newly added or unarchived domain whose first RDAP answer says it isn't registered, which shows as **Not registered** straight away.
+A change into or out of **Not registered** is only recorded once a second lookup, about 15 minutes later, agrees with the first. Until then, the stage is **Checking** (for a new domain) or **Checking again**, and the domain's edit page says when the second lookup is due. The exception is a newly added or unarchived domain whose first RDAP answer says it isn't registered, which shows as **Not registered** immediately.
 
 How Often Domains Are Checked
 -----------------------------
@@ -55,7 +55,7 @@ Click a domain to open its page, where you can:
 
 - change its **Reason** and **Notes**
 - see its current state, including its registry statuses and registration date
-- click **Check Now** to look it up straight away (within 10 minutes of the last check, it shows that check's details instead)
+- click **Check Now** to look it up now (within 10 minutes of its last successful check, it shows that check's details instead, and when it can't be checked yet, such as before a change's second lookup is due, it says when it can be)
 - **Archive** it, which stops the checks and keeps the entry and its history, or **Unarchive** it, which starts watching it again from scratch
 - **Delete** it (its earlier changes stay in the Change History)
 - view its public RDAP record

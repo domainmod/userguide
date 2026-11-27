@@ -55,7 +55,7 @@ Yes. As of v4.13, you can choose which custom fields to show as columns in **Set
 
 <a name="refresh"></a><h4>Are the domain expiration dates updated automatically?</h4> 
 
-Yes, as of v4.27.0, once an administrator enables the **Refresh Domains** task in the Task Scheduler. You can also refresh a single domain whenever you like by clicking the **Refresh** button on its edit page. See [Refreshing Domains](refreshing-domains.md) for details.
+Yes. As of v4.28.0, the **Refresh Domains** task is on by default, so DomainMOD checks your live domains in the background once your [cron job](getting-started.md#cron-job) is running (an installation upgraded from an earlier version keeps the setting it had). You can also refresh a single domain whenever you like by clicking the **Refresh** button on its edit page. See [Refreshing Domains](refreshing-domains.md) for details.
 
 Expiration dates can also be updated one-by-one by editing the domain, or by using the [Bulk Updater](bulk-updater.md).
 

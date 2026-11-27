@@ -2,7 +2,7 @@ DomainMOD can look up a domain's current details and update them for you, either
 
 Refresh
 -------
-On the domain's edit page, click the **Refresh** button near the top, and DomainMOD will look up the domain's current details and update them straight away, listing what changed.
+On the domain's edit page, click the **Refresh** button near the top, and DomainMOD will look up the domain's current details and update them immediately, listing what changed.
 
 If your registrar account uses a supported registrar API with its API details filled in, DomainMOD uses the API, which can update the expiry date, DNS servers, WHOIS privacy, and auto-renewal status (some registrars' APIs don't report all of these, and anything not reported is left as it is). Otherwise, or if the API can't be used, DomainMOD uses public RDAP and WHOIS data instead, which updates the expiry date and DNS servers, but not WHOIS privacy or auto-renewal. As of v4.27.0, Refresh also checks the transfer lock and registry status using RDAP where it's available, whichever source updates the other details, and looks up the domain's [live DNS](#live-dns).
 
@@ -10,7 +10,7 @@ To avoid overloading your registrar and the RDAP and WHOIS servers, there's a sh
 
 Automatic Refreshes
 -------------------
-The **Refresh Domains** task refreshes your live domains (every domain that isn't Expired or Sold) a few at a time, the same way **Refresh** does, and records its changes in the Change History as Scheduled Refresh. It's off by default, so an administrator needs to enable it in **Administration** -> **Task Scheduler**, and the [cron job](getting-started.md#cron-job) must be set up (Docker installs already run it). See [Task Scheduler](administration.md#task-scheduler) for how it checks each domain.
+The **Refresh Domains** task refreshes your live domains (every domain that isn't Expired or Sold) a few at a time, the same way **Refresh** does, and records its changes in the Change History as Scheduled Refresh. As of v4.28.0 it's on by default, and an administrator can turn it off in **Administration** -> **Task Scheduler**. An installation upgraded from an earlier version keeps the setting it had, and if the task was off at the upgrade, administrators who aren't read-only see a suggestion on the [Dashboard](dashboard.md) to turn it on. Either way, the [cron job](getting-started.md#cron-job) must be set up (Docker installs already run it). See [Task Scheduler](administration.md#task-scheduler) for how it checks each domain.
 
 Each live domain's **Change History** section shows its automatic check status, such as when it was last checked and when its next check is due.
 
