@@ -26,7 +26,7 @@ A service's cost comes from the hosting fee that matches its provider, service t
 
 A fee has an **Initial Fee** (for your records, and not counted in costs), a **Renewal Fee** for each billing term, and an optional **Misc Fee** that's added to every renewal, such as a control panel license. When you add or change a fee, the services that match it are updated.
 
-A service with no matching fee is saved without a cost and shows **No fee** in the list, and it's left out of cost totals until you add one. **Reporting** -> **Hosting Fees** lists the fees that are missing. The Hosting list's **Yearly Cost** is each service's cost per billing term scaled to 12 months.
+A service with no matching fee is saved without a cost and shows **No fee** in the list, and it's left out of cost totals until you add one. **Reporting** -> **Registrar and Provider Fees** -> **Hosting Services** lists the fees that are missing. The Hosting list's **Yearly Cost** is each service's cost per billing term scaled to 12 months.
 
 The Hosting Page
 ----------------

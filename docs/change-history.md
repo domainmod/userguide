@@ -8,8 +8,6 @@ Click **Change History** on the main menu. Every user can see it, including read
 
 When one action changed several things, such as a Bulk Updater action, its **Source** shows a link such as "25 changes to 25 items", which lists every change it made.
 
-The Reporting page's **Recent Domain Changes** tile opens the list with the last 30 days of domain changes.
-
 Filters
 -------
 The list shows the last 30 days to start with. You can narrow it down with these filters, then click **Apply filters**:

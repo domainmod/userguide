@@ -2,6 +2,8 @@ As of v4.14, DomainMOD has a Backup & Restore utility. This feature enables you 
 
 This process backs up the data saved in your database. If you also want to save your database connection information, you should back up your /_includes/config.inc.php file.
 
+A backup includes your saved registrar passwords, API keys, and Data Warehouse server tokens, so keep your backup files private.
+
 
 !!! note "Note"
     Backups are created in PHP's temporary folder, which must be outside your web root, and are deleted as soon as they've been sent to your browser. Restores are refused if PHP's upload folder (upload_tmp_dir) is inside your web root. If you're unsure how to check this, your web hosting provider should be able to assist you.
