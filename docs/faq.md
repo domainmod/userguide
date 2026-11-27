@@ -40,7 +40,7 @@ If all you want to do is track the amount you sold a domain for, you can create 
 
 <h4>I don't need to keep track of the fees associated with my domains. Can I disable this feature?</h4>
 
-There's currently no way to disable fees, as the system requires them in order to link the database tables, but if you don't care about keeping track of the fees you can just enter zeros for all of the costs.
+As of v4.28.0, fees are optional. A domain or SSL certificate without a fee stays in its list with **No fee** in the **Fee** column, and it's left out of cost totals. You can turn the **Fee** column off in **Settings** -> **Display Settings**, and an administrator who isn't read-only can fill in the missing fees with **Set All Missing Fees to 0**, in the **Missing Fees** section of each **Registrar and Provider Fees** report, which covers that report's type (domains, SSL certificates, or hosting services). It gives each item without a fee the fee that already exists for its registrar and TLD (its provider and type for an SSL certificate, and its provider, service type, and billing term for a hosting service) when there is one, and adds a fee of 0 only where none exists. A hosting service whose billing term needs fixing is left as it is.
 
 
 <h4>I noticed you can set the registration, transfer, and renewal prices for domains via their domain registrars, but can you set a purchase price for a specific domain? For example, if I purchase a domain from a 3rd party marketplace can I record this information in DomainMOD?</h4>

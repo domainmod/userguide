@@ -26,7 +26,7 @@ The Import Queue page shows the Domain Queue and the SSL Queue, one after the ot
 For each hostname, the SSL Queue shows its status, such as **Pending**, **Processing**, **Retrying**, **Waiting for the Domain**, **Imported**, or **Failed**, with the reason when there is one. An imported certificate that has expired or isn't trusted gets an **Expired** or **Not trusted** badge. A hostname is tried up to three times before it fails. Use **Retry Failed** to put failed hostnames back in the queue (a hostname whose chosen account or other setting has since been deleted has to be added again instead), **Clear Completed** to remove the finished ones, and **Export** to download the list.
 
 !!! note
-    A new certificate needs a fee for its SSL provider and type, like any other SSL certificate. Until the fee is added, it's hidden from the SSL Certificates list (see **Missing Fees** in **Assets** -> **SSL Fees**).
+    A new certificate gets its fee from its SSL provider and type, like any other SSL certificate. If they have no fee yet, it's saved without a cost, shows **No fee** in the SSL Certificates list, and is left out of cost totals (see **Missing Fees** in **Reporting** -> **Registrar and Provider Fees** -> **SSL Certificates**).
 
 Finding Missing SSL Certificates
 --------------------------------

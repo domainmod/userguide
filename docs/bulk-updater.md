@@ -26,6 +26,10 @@ Changing the Hosting Service
 ----------------------------
 As of v4.27.0, the **Change Hosting Service** action links every domain on the list to the [hosting service](hosting.md) you choose. Choose **None** to remove their links. Cancelled services aren't offered. **Add Domains** also has an optional **Hosting Service** menu.
 
+Deleting Domains
+----------------
+As of v4.28.0, **Delete Domains** asks you to confirm first. After you click **Delete Domains**, nothing is deleted yet: a confirmation lists the domains and says how many will be deleted, and, when there are any, how many subdomains will be deleted with them and how many linked SSL certificates will be kept without a domain. Click the red **Delete** button (such as **Delete 3 Domains**) to delete them, or **Cancel** to go back with your list. If those counts change before you confirm, such as when a subdomain is added, nothing is deleted and a fresh confirmation shows, for you to check again. If a domain on the list has been deleted meanwhile, the form shows again, saying which one.
+
 SSL Certificates
 ----------------
 As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the Bulk Updater page opens the SSL Certificates Bulk Updater, which changes many SSL certificates at the same time.
@@ -38,7 +42,7 @@ As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the B
 
 4. Click **Preview**. Nothing is changed yet. The preview lists every certificate that matched, with the line that matched it, and the lines that matched nothing.
 
-5. Check the preview, then click **Apply** (**Delete SSL Certificates** when deleting), or **Go Back** to change the list or the details. When nothing on the list matched (or, for **Refresh from Each Site**, nothing can be checked), only **Go Back** is offered.
+5. Check the preview, then click **Apply**, or **Go Back** to change the list or the details. When deleting, the preview is your confirmation: click the red **Delete** button (such as **Delete 3 SSL Certificates**), or **Cancel**. When nothing on the list matched (or, for **Refresh from Each Site**, nothing can be checked), only **Go Back** (**Cancel** when deleting) is offered.
 
 **How lines match:** a line matches every certificate whose **Host / Label** is the line, and every certificate linked to a domain whose name is the line. Matching ignores case, and a hostname matches whether it's typed in Unicode or punycode. A line has to match exactly: a domain never matches its subdomains, so `example.com` matches `www.example.com` only when that certificate is linked to the domain example.com.
 
@@ -53,7 +57,7 @@ As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the B
 - **Mark as Active**, **Mark as Pending (Registration)**, **Mark as Pending (Renewal)**, **Mark as Pending (Other)**, and **Mark as Expired:** change the status.
 - **Change Category**, **Change IP Address**, and **Change Expiry Date**.
 - **Change SSL Provider Account:** changes the account, and with it the SSL provider and owner, and works out each certificate's fee again from the new provider and its type.
-- **Change Certificate Type:** changes the type, and works out each certificate's fee again from its provider and the new type. When an account or type change leaves any certificates without a fee, DomainMOD says how many, since a certificate without a fee isn't shown on the SSL Certificates list until its fee is added.
+- **Change Certificate Type:** changes the type, and works out each certificate's fee again from its provider and the new type. When an account or type change leaves any certificates without a fee, DomainMOD says how many, since a certificate without a fee is saved without a cost and left out of cost totals until its fee is added. A certificate that keeps its provider and type keeps its fee.
 - **Update Custom SSL Field:** choose the field, then enter its new value.
 - **Refresh from Each Site:** makes the eligible certificates due for the **Refresh SSL Certificates** task, which reads them at its next runs (see [Refreshing an SSL Certificate](ssl-queue.md#refreshing-an-ssl-certificate)).
 - **Delete SSL Certificates:** deletes the certificates, with their custom field data. It can't be undone.

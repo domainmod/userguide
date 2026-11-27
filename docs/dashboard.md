@@ -3,7 +3,7 @@ The Dashboard is the first page you see after signing in. It gives you an overvi
 The Dashboard Page
 ------------------
 - **Totals**: how many domains, hosting services, SSL certificates, and sold domains you have.
-- **Needs Attention**: anything at risk, such as domains expiring soon with auto-renewal off, or hosting renewals waiting to be confirmed.
+- **Needs Attention**: what needs looking at, such as at-risk domains and SSL certificates, hosting renewals waiting to be confirmed, and any domains, SSL certificates, or hosting services that have no fee, since they're left out of every cost total until they have one. The at-risk lines say what they're made of, such as how many are overdue or due within 3 days.
 - **Coming Up**: the renewals due in the next 7 and 30 days, and within the **Expiration Days to Display** setting in **Administration** -> **System Settings** (60 by default), including overdue ones.
 - **Pending**: how many domains, hosting services, and SSL certificates have each Pending status.
 - **Renewal Costs, Next 12 Months**: a chart of what your renewals will cost each month. Click **Show the figures** to see them as a table.

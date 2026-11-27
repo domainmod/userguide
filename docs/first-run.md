@@ -75,7 +75,7 @@ Add A Domain Registrar Account
 
 Domain Fees
 -----------
-Each domain's cost comes from its registrar's fee for its TLD. The first time you add a domain with a TLD that has no fee at its registrar, DomainMOD asks you to add the fee, and the domain stays off the Domains list until you do. The fees still to add are listed in the **Missing Fees** section of **Assets** -> **Domain Fees**. If you don't want to track costs, the missing fees notice also has a link to set every missing fee to 0 at once.
+Each domain's cost comes from its registrar's fee for its TLD. Fees are optional: a domain whose TLD has no fee at its registrar stays in the Domains list, shows **No fee** in the **Fee** column, and is left out of cost totals until you add one. The line under the list's totals says how many domains have no fee, and the fees still to add are listed in the **Missing Fees** section of **Reporting** -> **Registrar and Provider Fees** -> **Domains**. If you don't want to track costs, an administrator who isn't read-only can use **Set All Missing Fees to 0** there, under the table. It gives each domain without a fee its registrar's existing fee for the TLD when there is one, and adds a fee of 0 only where none exists.
 
 Start Adding Domains
 --------------------
