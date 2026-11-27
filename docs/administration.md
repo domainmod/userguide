@@ -15,7 +15,7 @@ As of v4.27.0, you can also filter the Domains and SSL Certificates lists by cus
     As of v4.13, DomainMOD has the ability to display your Custom Field data on the main Domain and SSL Certificate pages, and as of v4.27.0 on the main Hosting page.
 
 !!! note
-    \* The Bulk Updater currently only allows you to update Custom Domain Fields, but not Custom Hosting Fields or Custom SSL Certificate Fields.
+    \* The Bulk Updater can update **Custom Domain Fields** and (as of v4.28.0) **Custom SSL Fields**, but not **Custom Hosting Fields**.
 
 Task Scheduler
 --------------

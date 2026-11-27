@@ -1,4 +1,4 @@
-The Bulk Updater allows you add or modify multiple domains at the same time, whether it's a couple dozen or a couple thousand, all with a few clicks. Using the Bulk Updater is simple, it's just like adding or modifying a single domain, but instead of supplying one domain you supply a list of domains, and the Bulk Updater does the rest.
+The Bulk Updater allows you to add or modify multiple domains at the same time, whether it's a couple dozen or a couple thousand, all with a few clicks. Using the Bulk Updater is simple. It's just like adding or modifying a single domain, but instead of supplying one domain you supply a list of domains, and the Bulk Updater does the rest. As of v4.28.0, it can update SSL certificates too (see [SSL Certificates](#ssl-certificates)).
 
 Usage
 -----
@@ -25,3 +25,39 @@ As of v4.27.0, every action except **Add Domains** has a **Find a domain to add 
 Changing the Hosting Service
 ----------------------------
 As of v4.27.0, the **Change Hosting Service** action links every domain on the list to the [hosting service](hosting.md) you choose. Choose **None** to remove their links. Cancelled services aren't offered. **Add Domains** also has an optional **Hosting Service** menu.
+
+SSL Certificates
+----------------
+As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the Bulk Updater page opens the SSL Certificates Bulk Updater, which changes many SSL certificates at the same time.
+
+1. Click on **Bulk Updater** on the main menu, then **SSL Certificates**.
+
+2. Choose the action, then click **Next Step**. For **Update Custom SSL Field**, choose the field too, and click **Next Step** again.
+
+3. Paste the list of SSL certificates to update, one per line, and fill in the action's details, such as the new category or expiry date. Most actions also let you add a note, which goes at the top of each certificate's notes.
+
+4. Click **Preview**. Nothing is changed yet. The preview lists every certificate that matched, with the line that matched it, and the lines that matched nothing.
+
+5. Check the preview, then click **Apply** (**Delete SSL Certificates** when deleting), or **Go Back** to change the list or the details. When nothing on the list matched (or, for **Refresh from Each Site**, nothing can be checked), only **Go Back** is offered.
+
+**How lines match:** a line matches every certificate whose **Host / Label** is the line, and every certificate linked to a domain whose name is the line. Matching ignores case, and a hostname matches whether it's typed in Unicode or punycode. A line has to match exactly: a domain never matches its subdomains, so `example.com` matches `www.example.com` only when that certificate is linked to the domain example.com.
+
+**Limits:** a list can have up to 1,000 different lines and 100 KB of text, with each line up to 255 characters, and a list can match up to 1,000 certificates. A longer list, or one that matches more certificates, is refused, so split it, or use names that match fewer certificates, and update each part on its own.
+
+**The preview:** a preview can be applied once, within 30 minutes. Apply changes only the certificates the preview listed, so a certificate that starts to match afterward isn't touched. If any of them, or what you chose (such as the category or account), has changed since the preview in a way that matters to the action, nothing is changed and a fresh preview shows, for you to check and apply again (or, if the form no longer passes its checks, such as a list that now goes over a limit, the form shows why). If what you chose has been deleted, you're asked to choose again.
+
+**Actions:**
+
+- **Add a Note:** adds the note at the top of each certificate's notes.
+- **Renew SSL Certificates:** sets the new expiry date, marks the certificates Active, and adds a dated renewal line to their notes.
+- **Mark as Active**, **Mark as Pending (Registration)**, **Mark as Pending (Renewal)**, **Mark as Pending (Other)**, and **Mark as Expired:** change the status.
+- **Change Category**, **Change IP Address**, and **Change Expiry Date**.
+- **Change SSL Provider Account:** changes the account, and with it the SSL provider and owner, and works out each certificate's fee again from the new provider and its type.
+- **Change Certificate Type:** changes the type, and works out each certificate's fee again from its provider and the new type. When an account or type change leaves any certificates without a fee, DomainMOD says how many, since a certificate without a fee isn't shown on the SSL Certificates list until its fee is added.
+- **Update Custom SSL Field:** choose the field, then enter its new value.
+- **Refresh from Each Site:** makes the eligible certificates due for the **Refresh SSL Certificates** task, which reads them at its next runs (see [Refreshing an SSL Certificate](ssl-queue.md#refreshing-an-ssl-certificate)).
+- **Delete SSL Certificates:** deletes the certificates, with their custom field data. It can't be undone.
+
+Every change except **Refresh from Each Site** is recorded in the [Change History](change-history.md) as a Bulk Updater change.
+
+As of v4.28.0, a category, IP address, or SSL provider account that an SSL certificate uses can't be deleted, so certificates don't end up pointing at one that's gone.
