@@ -28,6 +28,7 @@ markdown_extensions:
 nav:
   - Home: 'index.md'
   - Getting Started: 'getting-started.md'
+  - Running With Docker: 'docker.md'
   - First Run: 'first-run.md'
   - Upgrading: 'upgrading.md'
   - Migrating: 'migrating.md'

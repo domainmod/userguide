@@ -6,7 +6,7 @@
 As of v4.27.0, administrators can open **Administration** -> **Upgrade** to see the installed and latest versions, check for a new version with **Check Now**, and get the upgrade steps for the way DomainMOD was installed (Docker, Git, zip file, or Softaculous), with buttons to copy each command. If it detects the wrong installation method, choose yours under **Not right? Choose yours** and click **Show Steps**, or set `$install_type` in `/_includes/config.inc.php`. The steps for each method are also below.
 
 **Option #1 -- Docker Install**  
-If you installed DomainMOD using Docker, please see our official DomainMOD container on Docker Hub for upgrade information: <https://hub.docker.com/r/domainmod/domainmod>
+If you installed DomainMOD using Docker, pull the new image and create the container again. [Running With Docker](docker.md#upgrading) has the commands.
 
 **Option #2 -- .zip File Install**  
 If you installed DomainMOD by downloading the .zip file, visit the following URL to download the most up-to-date version: <https://domainmod.org/download/>

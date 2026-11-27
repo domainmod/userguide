@@ -27,7 +27,7 @@ There are currently four options for downloading DomainMOD.
 
 <span id="docker"></span>**Option #1 -- Using Docker**
 
-Please see our official DomainMOD container on Docker Hub for more information: <https://hub.docker.com/r/domainmod/domainmod>
+Run our official DomainMOD image with Docker Compose. [Running With Docker](docker.md) shows how to install it in three steps, keep your data safe, upgrade, and change its settings.
 
 <span id="zip"></span>**Option #2 -- Downloading a .zip file**  
 
@@ -49,7 +49,7 @@ More Information: <https://www.softaculous.com/softaculous/apps/others/DomainMOD
 
 Installing
 ----------
-If you installed DomainMOD using Docker or Softaculous in the previous step you can ignore the rest of this *Installing* section, as you should already have DomainMOD up-and-running.
+If you installed DomainMOD using Softaculous in the previous step, you can ignore the rest of this *Installing* section, as you should already have DomainMOD up and running. If you used Docker, run the installer as described in [First Run](docker.md#first-run), and then you can ignore the rest of this section too.
 
 If you downloaded the .zip file in the previous step, you will now need to upload the archive to your web server and then unpack it into the folder where you wish to install (or unpack it and then upload it, whichever you prefer).
 
