@@ -42,3 +42,7 @@ As of v4.25.0, each daily task runs at the same local time all year, including a
 Tools
 -----
 As of v4.23.0, to check that DomainMOD can send email, open **Administration** -> **Tools** and click **Send Test Email**. A test email is sent to your own email address.
+
+Cleanup
+-------
+**Administration** -> **Cleanup** has **Clear Queue Processing**, **Clear Queues**, and **Clear Debug Log**. As of v4.28.0, it also has **Clear Change History**, which permanently deletes the [Change History](change-history.md#clearing-the-change-history) you choose (everything, or everything before a date) for every user. It can't be undone, so make a [backup](backup-restore.md#backup) first.
