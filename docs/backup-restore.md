@@ -20,7 +20,7 @@ To back up your DomainMOD database:
 
 2. Navigate to **Administration** -> **Backup & Restore**
 
-3. In the **Backup** section, click the **Backup Entire Database** button
+3. In the **Back Up** section, click the **Back Up Entire Database** button
 
 4. At this point you will be prompted to download the file domainmod-backup.sql, which contains a copy of your entire database
 
