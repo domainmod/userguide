@@ -23,7 +23,7 @@ Filtering the Domains List
 On the Domains page, click **Filters**, choose a segment from the **Segment** menu, and click **Apply filters**. The list then shows only the domains in the segment, and you can use the other filters with it, such as **Registrar** or **Status**. A summary above the list shows:
 
 - **Domains in Segment**: how many domains the segment has
-- **Matching Domains**: how many of them are on the list, and their **Total Cost**
+- **Matching Domains**: how many of them are on the list, and their **Total Yearly Cost** and **Average Monthly Cost**
 - **Matching But Inactive Domains**: domains that are in DomainMOD but are Expired or Sold
 - **Matching But Filtered Domains**: active domains that the list's other filters leave out
 - **Missing Domains**: domains that aren't in DomainMOD at all
