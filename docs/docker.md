@@ -34,7 +34,7 @@ Run these on your server, one step at a time. The first step makes a new folder 
     !!! tip
         `openssl rand -hex 24` makes a strong one
 
-    Then set the MFA key, which encrypts each user's MFA secret: run `openssl rand -hex 32`, and put its output after `DOMAINMOD_SECRET_KEY=` on that line in `.env`. Set it once, for a new install, and never replace it later, since every MFA user would be locked out.
+    Then set the MFA key, which encrypts each user's MFA secret and every saved credential: run `openssl rand -hex 32`, and put its output after `DOMAINMOD_SECRET_KEY=` on that line in `.env`. Set it when you install. To change it later, follow [Changing the Key](security.md#changing-the-key), with `DOMAINMOD_PREVIOUS_SECRET_KEY` for the old one.
 
 3. **Start it**
 
@@ -88,9 +88,12 @@ The containers' time zone, as a name from the [tz database](https://en.wikipedia
 The user and group IDs that own DomainMOD's files and run its Task Scheduler (1000 unless you change them). The defaults suit the Compose file's own volume. If you mount a host folder at `/var/www/html` instead, start with an empty folder, and use the IDs of the host user who should own the files, which `id your-username` shows. Pick IDs that no other user or group in the container already has (group 100 is fine).
 
 **`DOMAINMOD_SECRET_KEY`**  
-Recommended. A long random value that encrypts each user's MFA secret, which you can make with `openssl rand -hex 32`. Keep it somewhere safe, since it isn't in DomainMOD's backups, and use the same value whenever you create the container again or restore a backup on a new server. `docker compose config` and `docker inspect` show it, so don't share their output as it is. If you're reusing a key that has a `$` in it, put the key in single quotes in `.env`, but not in a file you pass to `docker run --env-file`, which keeps quotes as part of the value.
+Recommended. A long random value that encrypts each user's MFA secret and every saved credential, which you can make with `openssl rand -hex 32`. Keep it somewhere safe, since it isn't in DomainMOD's backups, and use the same value whenever you create the container again or restore a backup on a new server. `docker compose config` and `docker inspect` show it, and so does the environment of any command run with `docker compose exec` or `docker exec`, so don't share their output as it is. If you're reusing a key that has a `$` in it, put the key in single quotes in `.env`, but not in a file you pass to `docker run --env-file`, which keeps quotes as part of the value.
 
 An existing install that has never had a key (**Administration** -> **MFA Key** shows "Not set") can set one at any time: set it in `.env` (or your container's settings), create the container again, and each user's secret is encrypted the next time they enter a correct code. If that page shows "Not set, but … encrypted" instead, such as after a redeployment that left the key out or a restore onto a container without it, put the original key back in `.env` and create the container again before anyone signs in, since a new key won't open those secrets. No other administrator can reset the MFA of the account with the username admin, so if the original key encrypted its secret and can't be put back, its recovery codes are its only way back in. If you don't use the Compose file, set the key in your container's settings, and with `docker run`, pass it with `--env-file` rather than `-e`, which would put the key in your shell's history.
+
+**`DOMAINMOD_PREVIOUS_SECRET_KEY`**  
+Only while changing the key: the old key, so values encrypted with it can still be read until they're encrypted again with the new one (see [Changing the Key](security.md#changing-the-key)). Remove it once **Administration** -> **MFA Key** says it can come out. If your `docker-compose.yml` is from before v4.28.0, add `DOMAINMOD_PREVIOUS_SECRET_KEY: ${DOMAINMOD_PREVIOUS_SECRET_KEY:-}` under its `environment:` first, or the container won't get the old key. Like `DOMAINMOD_SECRET_KEY`, it's kept out of the Task Scheduler's environment file and out of the web server's and the Task Scheduler's processes once the configuration is written, but Docker itself still keeps it in the container's settings.
 
 **`DOMAINMOD_WEB_ROOT`**  
 Set this only if DomainMOD runs in a subfolder behind a reverse proxy, such as `/domainmod`. Behind a proxy that handles HTTPS, the proxy has to set `X-Forwarded-Proto` itself, replacing any value it's sent (see [Security and MFA](security.md#for-administrators)).

@@ -2,9 +2,11 @@ As of v4.14, DomainMOD has a Backup & Restore utility. This feature enables you 
 
 This process backs up the data saved in your database. If you also want to save your database connection information, you should back up your /_includes/config.inc.php file.
 
-A backup includes your saved registrar passwords, API keys, and Data Warehouse server tokens, so keep your backup files private.
+A backup includes your saved registrar passwords, API keys, and Data Warehouse server tokens as they're stored, so keep your backup files private. With an MFA key set, they're encrypted (see [Encrypting Saved Credentials](security.md#encrypting-saved-credentials)), apart from values that haven't been encrypted yet, such as ones saved before the key was set, ones a restore brought back unencrypted, and ones that **Stop Encrypting** stored without encryption or that were saved after it. While encryption is on, the daily **System Cleanup** task encrypts them, or you can run **Encrypt Saved Credentials** right away. **Backup & Restore** says when some are stored without encryption, and **Administration** -> **MFA Key** counts the encrypted ones.
 
-Backups don't include the MFA key that encrypts users' MFA secrets, so store the key safely, apart from your backups, and keep every key your data has used. When a key is set, **Backup & Restore** shows its key ID. After a restore, DomainMOD says when the current key can't read some users' MFA secrets and what to do about them (see [Security and MFA](security.md#for-administrators)).
+Backups don't include the MFA key that encrypts users' MFA secrets and saved credentials, so keep the key with your backups' records, but not in the same place as the backups. When a key is set, **Backup & Restore** shows its key ID and how many values each key opens. As of v4.28.0, each backup also lists the key IDs its values need, and a restore says which of them this installation doesn't have. Keep every key a backup you keep needs, labelled with its ID. For a backup from before v4.28.0, or one whose restore reports values with an unverified key ID or MFA secrets with an unknown key, keep every key the installation (or any installation its data was restored from) used before the backup was taken.
+
+A restore never changes which key the installation uses. After a restore, DomainMOD says how many users' MFA secrets and saved credentials can't be read with its key, and what to do about them (see [Security and MFA](security.md#for-administrators)).
 
 
 !!! note "Note"
@@ -29,6 +31,12 @@ Restore
 
 !!! danger "Warning"
     Before restoring your DomainMOD database, ensure that you're restoring a database that is of the same version as the software that you're restoring it to. For example, if you were using DomainMOD v4.14 when you backed up your database, you must restore that database to an installation of DomainMOD v4.14.  
+
+On v4.28.0 and later, before you restore a backup that needs a key this installation doesn't have (see above for which keys a backup needs), set that key as the previous key, keeping the current key as it is (or as the current key if this installation has none), then restart as [Changing the Key](security.md#changing-the-key) describes, so the running installation uses it. The values that key encrypted can then be read as soon as the restore finishes, so those users can sign in with their authenticator app. If a backup needs more than one missing key, see [Security and MFA](security.md#for-administrators). If a previous key is already set, check on **Administration** -> **MFA Key** whether it still opens any saved values, and whether the backup lists its key ID, before you replace it. A backup from before v4.28.0, or one that counts values with an unknown key, can also need keys it doesn't list (see above).
+
+!!! note "Restoring on v4.27.0"
+    v4.27.0 has no previous key. After the restore finishes and before anyone signs in again, set the backup's key as the current key and restart as [Changing the Key](security.md#changing-the-key) describes. Only one key can be set, so users whose MFA secrets need another key will need a recovery code or an administrator's reset. Another administrator can't reset the account with the username admin, so if it needs another key, set that key instead, or keep ready a recovery code it still had unused when the backup was made.
+
 To restore your DomainMOD database:
 
 1. Login to DomainMOD as an administrator

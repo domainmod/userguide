@@ -7,9 +7,9 @@ To migrate your DomainMOD installation from one server to another:
 
 1. [Old Server] [Upgrade to the newest version of DomainMOD](https://domainmod.org/docs/userguide/upgrading/)
 
-2. [Old Server] Export a copy of your DomainMOD database using the above **Backup** feature
+2. [Old Server] Export a copy of your DomainMOD database using the above **Backup** feature, and note your MFA key (`$secret_key` in config.inc.php, or `DOMAINMOD_SECRET_KEY` for Docker) if you've set one, and your previous key (`$previous_secret_key`, or `DOMAINMOD_PREVIOUS_SECRET_KEY` for Docker) if one is set. Keep them with the backup's records, but not in the same file or place.
 
-3. [New Server] [Download and install the newest version of DomainMOD](https://domainmod.org/docs/userguide/getting-started/#downloading)
+3. [New Server] [Download and install the newest version of DomainMOD](https://domainmod.org/docs/userguide/getting-started/#downloading), with the same MFA key (and the same previous key, if you noted one), so the saved credentials and MFA secrets in the backup can be read
 
 4. [New Server] Login to DomainMOD and navigate to **Administration** -> **Backup & Restore**
 
