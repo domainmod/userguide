@@ -2,7 +2,7 @@ The Bulk Updater allows you to add or modify multiple domains at the same time, 
 
 Usage
 -----
-For this example we're going to use the Bulk Updater to add domains. However, it can also be used to renew domains, change the status of the domains, change the category, DNS profile, and hosting service of the domains, and so on.
+For this example we're going to use the Bulk Updater to add domains. However, it can also be used to renew domains, change the status of the domains, change the category, DNS profile, and hosting services of the domains, and so on.
 
 **Adding Domains Using The Bulk Updater**
 
@@ -22,9 +22,15 @@ Finding Domains
 ---------------
 As of v4.27.0, every action except **Add Domains** has a **Find a domain to add to the list** box above the list of domains. For **Update Custom Domain Field**, the box is on the second step, with the list. Type part of a domain name, then pick it from the results, which show each domain's status, to add it to the list as a new line. You can still type or paste domains straight into the list.
 
-Changing the Hosting Service
-----------------------------
-As of v4.27.0, the **Change Hosting Service** action links every domain on the list to the [hosting service](hosting.md) you choose. Choose **None** to remove their links. Cancelled services aren't offered. **Add Domains** also has an optional **Hosting Service** menu.
+Changing Hosting Services
+-------------------------
+As of v4.28.0, a domain can be linked to up to 10 [hosting services](hosting.md), and three actions change them:
+
+- **Add a Hosting Service** links every domain on the list to the service you choose, and keeps their other services. Use it to keep the services the domains already have.
+- **Remove a Hosting Service** removes the service you choose from every domain on the list, and keeps their other services. Cancelled services can be removed too.
+- **Change Hosting Services** gives every domain on the list exactly the services you choose, replacing the ones they had. Leave the menu empty to remove them all.
+
+Cancelled services can't be added. **Change Hosting Services** lists them, but nothing is changed if you choose one that a domain on the list doesn't already have. Nothing is changed if adding a service would leave a domain with more than 10. **Add Domains** also has an optional **Hosting Services** menu.
 
 Deleting Domains
 ----------------

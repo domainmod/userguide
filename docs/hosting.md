@@ -1,4 +1,4 @@
-As of v4.27.0, DomainMOD keeps track of your hosting services, such as web hosting plans, servers, and email hosting, alongside your domains and SSL certificates. Each service belongs to a hosting account at a hosting provider, has a service type and a billing term, and gets its cost from a hosting fee. Your domains can each be linked to the service they use.
+As of v4.27.0, DomainMOD keeps track of your hosting services, such as web hosting plans, servers, and email hosting, alongside your domains and SSL certificates. Each service belongs to a hosting account at a hosting provider, has a service type and a billing term, and gets its cost from a hosting fee. Your domains can be linked to the services they use.
 
 Getting Set Up
 --------------
@@ -32,13 +32,15 @@ The Hosting Page
 ----------------
 The Hosting page lists your live hosting services (Active and Pending) to start with. You can filter it by **Hosting Provider**, **Hosting Account**, **Service Type**, **Billing Term**, **IP Address**, **Category**, **Owner**, and **Status**, and by renewal date. **Export** downloads the list as a CSV file, and you can choose its columns in **Settings** -> **Display Settings**.
 
-Click a service to open its page, where you can edit its details and see its [Change History](change-history.md). Its **Domains** section lists the domains that use it, each with its expiry date and status.
+Click a service to open its page, where you can edit its details and see its [Change History](change-history.md). Its **Domains** section lists the domains linked to it, each with its expiry date and status. It shows the first 100 by name, and when there are more, a link opens them all in the Domains list.
 
 Linking Domains
 ---------------
-A domain's add and edit pages have a **Hosting Service** menu, under **Hosting**. Choose a service, or **None**. Choosing a service also fills in the domain's **IP Address** with the service's (on a domain you're editing, only if its IP address isn't already set), which you can still change, since a domain can point somewhere else (such as through a proxy).
+As of v4.28.0, a domain can be linked to several hosting services, such as its web hosting, email hosting, and DNS hosting, up to 10 in all. A domain's add and edit pages, and the Domain Queue's Fix and Import page, have a **Hosting Services** menu, under **Hosting**. Choose each service the domain uses, or clear the menu to unlink them all. Choosing a service also fills in the domain's **IP Address** with the service's IP address, which you can still change, since a domain can point somewhere else (such as through a proxy). If you choose several services, the first one in the menu is used, and on a domain you're editing, the **IP Address** is filled in only if it isn't already set.
 
-To link many domains at once, use the [Bulk Updater](bulk-updater.md)'s **Change Hosting Service** action. The Domains list can show a **Hosting Service** column, and its **Hosting Service** filter finds the domains on a service, or with none.
+To link many domains at once, use the [Bulk Updater](bulk-updater.md#changing-hosting-services). **Add a Hosting Service** and **Remove a Hosting Service** add or remove one service and keep each domain's others, while **Change Hosting Services** replaces each domain's services with the ones you choose. To keep the services your domains already have, use **Add a Hosting Service**.
+
+The Domains list can show a **Hosting Services** column with each domain's services, and while it's shown, the search box matches their names too. Its **Hosting Service** filter finds the domains linked to a service, whatever other services they have, or, with **None**, the domains that have none. When **Domain Costs** is grouped by hosting service, a domain counts under each of its services (see [Reporting](reporting.md)).
 
 Renewals
 --------
@@ -53,9 +55,9 @@ Hosting services are included in the expiration email, the Dashboard, the Renewa
 
 Cancelled Services
 ------------------
-To stop tracking a service you no longer have, set its **Status** to **Cancelled**. A cancelled service is hidden from the list unless you filter by status, has no renewals, and is left out of costs. Domains already linked to it keep the link, but it can't be chosen for other domains.
+To stop tracking a service you no longer have, set its **Status** to **Cancelled**. A cancelled service is hidden from the list unless you filter by status, has no renewals, and is left out of costs. Domains already linked to it keep the link, but it can't be chosen for other domains. The Bulk Updater's **Remove a Hosting Service** can still remove it from them.
 
-A service can be deleted from the bottom of its page, and any linked domains are kept without a hosting service. Hosting providers, accounts, and service types can only be deleted once nothing uses them.
+A service can be deleted from the bottom of its page. Any linked domains and subdomains are kept, and only their links to that service are removed, so their other services stay linked. Hosting providers, accounts, and service types can only be deleted once nothing uses them.
 
 Custom Hosting Fields
 ---------------------
