@@ -4,6 +4,8 @@ This process backs up the data saved in your database. If you also want to save 
 
 A backup includes your saved registrar passwords, API keys, and Data Warehouse server tokens, so keep your backup files private.
 
+Backups don't include the MFA key that encrypts users' MFA secrets, so store the key safely, apart from your backups, and keep every key your data has used. When a key is set, **Backup & Restore** shows its key ID. After a restore, DomainMOD says when the current key can't read some users' MFA secrets and what to do about them (see [Security and MFA](security.md#for-administrators)).
+
 
 !!! note "Note"
     Backups are created in PHP's temporary folder, which must be outside your web root, and are deleted as soon as they've been sent to your browser. Restores are refused if PHP's upload folder (upload_tmp_dir) is inside your web root. If you're unsure how to check this, your web hosting provider should be able to assist you.

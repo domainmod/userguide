@@ -68,7 +68,7 @@ If you used Git to retrieve the source code in the previous step, just change to
 5. Set up the cron job below on your web server.
 
 **The Secret Key**  
-`$secret_key` is a long random value that DomainMOD uses to encrypt each user's MFA secret. It's best to set it when you install, before anyone turns on MFA. See [Security and MFA](security.md#for-administrators) for details.
+`$secret_key` is a long random value that DomainMOD uses to encrypt each user's MFA secret. It's best to set it when you install, before anyone turns on MFA. If no key is set yet and the database has no MFA secrets, the installer's last step helps you make one: over HTTPS, it suggests a key and the line to add to config.inc.php, and otherwise it gives a command that makes one on your server. See [Security and MFA](security.md#for-administrators) for details.
 
 **The 'temp' Folder**  
 DomainMOD keeps its restore lock and its lookup caches in the 'temp' folder, and restores are turned off until the web server can write to the folder and its restore.lock file. For example, if your web server runs PHP as www-data, run `sudo chown -R www-data temp` from the folder you installed DomainMOD in, and set up the cron job to run as www-data too.

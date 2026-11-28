@@ -34,6 +34,8 @@ Run these on your server, one step at a time. The first step makes a new folder 
     !!! tip
         `openssl rand -hex 24` makes a strong one
 
+    Then set the MFA key, which encrypts each user's MFA secret: run `openssl rand -hex 32`, and put its output after `DOMAINMOD_SECRET_KEY=` on that line in `.env`. Set it once, for a new install, and never replace it later, since every MFA user would be locked out.
+
 3. **Start it**
 
         docker compose pull
@@ -44,6 +46,8 @@ Run these on your server, one step at a time. The first step makes a new folder 
 `docker compose up --wait` finishes once both containers are running and healthy. Then open `http://your-server:8080` in your browser, with your server's address in place of `your-server` (and the port you chose, if you set `DOMAINMOD_PORT`).
 
 Run the installer before you do anything else. Until it's finished, anyone who can reach that port could set up DomainMOD and choose the administrator's username and password.
+
+Once you've signed in, **Administration** -> **MFA Key** shows the MFA key as "Set (key ID …)". Note that ID. It should stay the same after every update or redeployment, which shows the app is using the key in `.env`. Run Docker Compose from a clean shell: a `DOMAINMOD_SECRET_KEY` exported in your shell overrides `.env` for that one deployment, and a later one would switch keys.
 
 If `docker compose up --wait` reports an error instead, `docker compose ps` and `docker compose logs` show what went wrong.
 
@@ -84,10 +88,12 @@ The containers' time zone, as a name from the [tz database](https://en.wikipedia
 The user and group IDs that own DomainMOD's files and run its Task Scheduler (1000 unless you change them). The defaults suit the Compose file's own volume. If you mount a host folder at `/var/www/html` instead, start with an empty folder, and use the IDs of the host user who should own the files, which `id your-username` shows. Pick IDs that no other user or group in the container already has (group 100 is fine).
 
 **`DOMAINMOD_SECRET_KEY`**  
-A long random value that encrypts each user's MFA secret. We recommend setting it before anyone turns on MFA, and you can make one with `openssl rand -hex 32`. Keep it somewhere safe, since it isn't in DomainMOD's backups, and use the same value whenever you create the container again or restore a backup on a new server. If you're reusing a key that has a `$` in it, put the key in single quotes.
+Recommended. A long random value that encrypts each user's MFA secret, which you can make with `openssl rand -hex 32`. Keep it somewhere safe, since it isn't in DomainMOD's backups, and use the same value whenever you create the container again or restore a backup on a new server. `docker compose config` and `docker inspect` show it, so don't share their output as it is. If you're reusing a key that has a `$` in it, put the key in single quotes in `.env`, but not in a file you pass to `docker run --env-file`, which keeps quotes as part of the value.
+
+An existing install that has never had a key (**Administration** -> **MFA Key** shows "Not set") can set one at any time: set it in `.env` (or your container's settings), create the container again, and each user's secret is encrypted the next time they enter a correct code. If that page shows "Not set, but … encrypted" instead, such as after a redeployment that left the key out or a restore onto a container without it, put the original key back in `.env` and create the container again before anyone signs in, since a new key won't open those secrets. No other administrator can reset the MFA of the account with the username admin, so if the original key encrypted its secret and can't be put back, its recovery codes are its only way back in. If you don't use the Compose file, set the key in your container's settings, and with `docker run`, pass it with `--env-file` rather than `-e`, which would put the key in your shell's history.
 
 **`DOMAINMOD_WEB_ROOT`**  
-Set this only if DomainMOD runs in a subfolder behind a reverse proxy, such as `/domainmod`.
+Set this only if DomainMOD runs in a subfolder behind a reverse proxy, such as `/domainmod`. Behind a proxy that handles HTTPS, the proxy has to set `X-Forwarded-Proto` itself, replacing any value it's sent (see [Security and MFA](security.md#for-administrators)).
 
 **`DOMAINMOD_DATABASE` and `DOMAINMOD_USER`**  
 The database's name and user (both `domainmod` unless you change them). The database container creates both the first time it starts, so set them before then. Use letters, numbers, and underscores only, and don't use `root` as the user.
