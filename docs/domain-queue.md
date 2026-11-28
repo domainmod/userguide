@@ -89,6 +89,8 @@ DreamHost does not currently allow the WHOIS privacy status of a domain to be re
 
 You'll find the API Key and API Secret under **Tools** -> **API** in your Dynadot account. As of v4.27.0, a registrar account with an API Secret uses Dynadot's current API. Without one, DomainMOD uses Dynadot's legacy API, which Dynadot plans to retire, so add the API Secret soon. The same API Key works for both.
 
+As of v4.28.0, the Add Registrar Account page asks for both values when you choose a Dynadot registrar, and a Dynadot account with an API Key but no API Secret shows a notice on its edit page. Administrators who aren't read-only also see a suggestion about it on the [Dashboard](dashboard.md). Dynadot says it will likely retire the legacy API in mid to late 2027.
+
 If you restrict API access by IP address at Dynadot, add your server's IP address to the allowed list.
 
 <h4>Freenom</h4>

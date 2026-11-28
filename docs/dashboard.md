@@ -12,6 +12,8 @@ Each number links to the list or report behind it. Administrators also see a war
 
 If **Refresh Domains** was off when your installation was upgraded to v4.28.0, administrators who aren't read-only also see a suggestion here to turn it on, with a link to the Task Scheduler. It goes away for good once the task is on, or once an administrator clicks **Don't show this again**.
 
+While a Dynadot registrar account has an API Key but no API Secret, administrators who aren't read-only also see a suggestion here to add the API Secret, since that account still uses Dynadot's legacy API, which Dynadot plans to retire, likely in mid to late 2027. It goes away once every Dynadot account with an API Key has its API Secret, or for good once an administrator clicks **Don't show this again**. The Domain Queue's [API Notes](domain-queue.md#apinotes) say where to find it.
+
 The Getting Started Checklist
 -----------------------------
 On a new installation, the Dashboard shows a Getting Started checklist, which walks you through adding your registrar, your registrar account, your fees, and your domains. Administrators also get a step for setting up the [cron job](getting-started.md#cron-job). Each step ticks itself off as you go, and the checklist goes away once you've added your first domain, hosting service, or SSL certificate.
