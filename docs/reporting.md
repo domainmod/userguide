@@ -9,7 +9,7 @@ The Reports
 - **Costs**:
     - **Total Costs**: your costs grouped by things such as category, IP address, month, or owner.
     - **Registrar and Provider Fees**: the fees in use, and any that are missing. An **In Use** / **All Fees** switch shows every fee you've entered instead.
-    - **Price Comparisons**: the cheapest registrar for each TLD and the cheapest provider for each SSL certificate type, with potential savings, from the fees you've entered.
+    - **Price Comparisons**: the cheapest registrar for each TLD and the cheapest provider for each SSL certificate type, with potential savings, from the fees you've entered. Only registrars with at least one of your live domains and SSL providers with at least one of your live SSL certificates are compared.
 
 As of v4.28.0, the Renewal Calendar, Upcoming Renewals, Total Costs, Registrar and Provider Fees, and At-Risk Renewals cards each list **Domains**, **Hosting Services**, and **SSL Certificates**, with **All** first on the Renewal Calendar and Total Costs, which can show every type together. Each of these reports has a switch at the top for moving to another type (on the fees reports, it keeps the **In Use** or **All Fees** view), and on the cost reports, the **Group By** menu and the date range apply as soon as you change them.
 
