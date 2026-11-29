@@ -8,7 +8,7 @@ As of v4.26.0, Arabic, Persian, and Urdu are shown with a full right-to-left lay
 
 Display Settings
 ----------------
-How many items each list shows per page, which columns and custom fields the Domains, Hosting, and SSL Certificates pages show, whether inactive assets are shown, and whether the Dashboard shows the [Getting Started checklist](dashboard.md#the-getting-started-checklist). As of v4.28.0, the **Fee** column is on by default for new users on all three lists. It shows **No fee** for an item without a fee, and **No rate** for one whose fee's currency has no conversion rate, and the line under each list's totals counts them whether the column is on or off.
+How many items each list shows per page, which columns and custom fields the Domains, Hosting, and SSL Certificates pages show, whether inactive assets are shown, and whether the Dashboard shows the [Getting Started checklist](dashboard.md#the-getting-started-checklist). As of v5.0.0, the **Fee** column is on by default for new users on all three lists. It shows **No fee** for an item without a fee, and **No rate** for one whose fee's currency has no conversion rate, and the line under each list's totals counts them whether the column is on or off.
 
 **Color Mode** sets how DomainMOD looks: **Light**, **Dark**, or **Auto**, which follows your system setting. You can also change it from the top bar. As of v4.26.0, new users start in Auto.
 

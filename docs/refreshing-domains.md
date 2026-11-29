@@ -10,7 +10,7 @@ To avoid overloading your registrar and the RDAP and WHOIS servers, there's a sh
 
 Automatic Refreshes
 -------------------
-The **Refresh Domains** task refreshes your live domains (every domain that isn't Expired or Sold) a few at a time, the same way **Refresh** does, and records its changes in the Change History as Scheduled Refresh. As of v4.28.0 it's on by default, and an administrator can turn it off in **Administration** -> **Task Scheduler**. An installation upgraded from an earlier version keeps the setting it had, and if the task was off at the upgrade, administrators who aren't read-only see a suggestion on the [Dashboard](dashboard.md#suggestions) to turn it on. Either way, the [cron job](getting-started.md#cron-job) must be set up (Docker installs already run it). See [Task Scheduler](administration.md#task-scheduler) for how it checks each domain.
+The **Refresh Domains** task refreshes your live domains (every domain that isn't Expired or Sold) a few at a time, the same way **Refresh** does, and records its changes in the Change History as Scheduled Refresh. As of v5.0.0, it's on by default, and an administrator can turn it off in **Administration** -> **Task Scheduler**. An installation upgraded from an earlier version keeps the setting it had, and if the task was off at the upgrade, administrators who aren't read-only see a suggestion on the [Dashboard](dashboard.md#suggestions) to turn it on. Either way, the [cron job](getting-started.md#cron-job) must be set up (Docker installs already run it). See [Task Scheduler](administration.md#task-scheduler) for how it checks each domain.
 
 Each live domain's **Change History** section shows its automatic check status, such as when it was last checked and when its next check is due.
 

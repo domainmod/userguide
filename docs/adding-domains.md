@@ -40,6 +40,6 @@ Domains can also be added one-by-one, which allows you to choose custom settings
 That's it, your domain has been added to DomainMOD!
 
 !!! note
-    As of v4.28.0, if this registrar has no fee yet for the domain's TLD, the domain is added without one, and the notice after you add it links to adding the fee. Until the fee is added, the domain stays in the Domains list, saved without a cost, with **No fee** in the **Fee** column, and it's left out of cost totals. You can find the fees still to add in the **Missing Fees** section of **Reporting** -> **Registrar and Provider Fees** -> **Domains** (or **SSL Certificates**, for SSL certificates).
+    As of v5.0.0, if this registrar has no fee yet for the domain's TLD, the domain is added without one, and the notice after you add it links to adding the fee. Until the fee is added, the domain stays in the Domains list, saved without a cost, with **No fee** in the **Fee** column, and it's left out of cost totals. You can find the fees still to add in the **Missing Fees** section of **Reporting** -> **Registrar and Provider Fees** -> **Domains** (or **SSL Certificates**, for SSL certificates).
     
     If you don't care about keeping track of fees, an administrator who isn't read-only can use **Set All Missing Fees to 0** in that **Missing Fees** section. It gives each item without a fee the fee that already exists for its registrar and TLD (or provider and type) when there is one, so an item can get a real cost, and adds a fee of 0 only where none exists.

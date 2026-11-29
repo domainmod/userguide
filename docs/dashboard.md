@@ -12,10 +12,10 @@ Each number links to the list or report behind it. Administrators also see a war
 
 Suggestions
 -----------
-As of v4.28.0, administrators who aren't read-only see the Dashboard's tips gathered in the **Suggestions** card, under any warnings, with a line for each tip. Click a tip to go where you act on it, click **More** under it to read the whole tip, or click **Hide** to hide it for good, for every administrator. Each tip also goes away once it's dealt with, and the card shows only while it has a tip. The tips are:
+As of v5.0.0, administrators who aren't read-only see the Dashboard's tips gathered in the **Suggestions** card, under any warnings, with a line for each tip. Click a tip to go where you act on it, click **More** under it to read the whole tip, or click **Hide** to hide it for good, for every administrator. Each tip also goes away once it's dealt with, and the card shows only while it has a tip. The tips are:
 
-- **Turn on Refresh Domains**: if **Refresh Domains** was off when your installation was upgraded to v4.28.0. It links to the Task Scheduler, and goes away for good once the task is on.
-- **Turn on Find Missing SSL Certificates**: on an installation upgraded to v4.28.0, while the new [Find Missing SSL Certificates](ssl-queue.md#finding-missing-ssl-certificates) task is off. It links to the Task Scheduler, and goes away for good once the task is on.
+- **Turn on Refresh Domains**: if **Refresh Domains** was off when your installation was upgraded to v5.0.0. It links to the Task Scheduler, and goes away for good once the task is on.
+- **Turn on Find Missing SSL Certificates**: on an installation upgraded to v5.0.0, while the new [Find Missing SSL Certificates](ssl-queue.md#finding-missing-ssl-certificates) task is off. It links to the Task Scheduler, and goes away for good once the task is on.
 - **Set an MFA key**: while no [MFA key](security.md#for-administrators) is set and no MFA secret is encrypted. It links to **Administration** -> **MFA Key**.
 - **Add the API Secret to Dynadot accounts**: while a Dynadot registrar account has an API Key but no API Secret, since that account still uses Dynadot's legacy API, which Dynadot plans to retire, likely in mid to late 2027. It links to **Registrar Accounts**, and goes away once every Dynadot account with an API Key has its API Secret. The Domain Queue's [API Notes](domain-queue.md#apinotes) say where to find it.
 

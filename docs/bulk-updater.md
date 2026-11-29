@@ -1,4 +1,4 @@
-The Bulk Updater allows you to add or modify multiple domains at the same time, whether it's a couple dozen or a couple thousand, all with a few clicks. Using the Bulk Updater is simple. It's just like adding or modifying a single domain, but instead of supplying one domain you supply a list of domains, and the Bulk Updater does the rest. As of v4.28.0, it can update SSL certificates too (see [SSL Certificates](#ssl-certificates)).
+The Bulk Updater allows you to add or modify multiple domains at the same time, whether it's a couple dozen or a couple thousand, all with a few clicks. Using the Bulk Updater is simple. It's just like adding or modifying a single domain, but instead of supplying one domain you supply a list of domains, and the Bulk Updater does the rest. As of v5.0.0, it can update SSL certificates too (see [SSL Certificates](#ssl-certificates)).
 
 Usage
 -----
@@ -24,7 +24,7 @@ As of v4.27.0, every action except **Add Domains** has a **Find a domain to add 
 
 Changing Hosting Services
 -------------------------
-As of v4.28.0, a domain can be linked to up to 10 [hosting services](hosting.md), and three actions change them:
+As of v5.0.0, a domain can be linked to up to 10 [hosting services](hosting.md), and three actions change them:
 
 - **Add a Hosting Service** links every domain on the list to the service you choose, and keeps their other services. Use it to keep the services the domains already have.
 - **Remove a Hosting Service** removes the service you choose from every domain on the list, and keeps their other services. Cancelled services can be removed too.
@@ -34,11 +34,11 @@ Cancelled services can't be added. **Change Hosting Services** lists them, but n
 
 Deleting Domains
 ----------------
-As of v4.28.0, **Delete Domains** asks you to confirm first. After you click **Delete Domains**, nothing is deleted yet: a confirmation lists the domains and says how many will be deleted, and, when there are any, how many subdomains will be deleted with them and how many linked SSL certificates will be kept without a domain. Click the red **Delete** button (such as **Delete 3 Domains**) to delete them, or **Cancel** to go back with your list. If those counts change before you confirm, such as when a subdomain is added, nothing is deleted and a fresh confirmation shows, for you to check again. If a domain on the list has been deleted meanwhile, the form shows again, saying which one.
+As of v5.0.0, **Delete Domains** asks you to confirm first. After you click **Delete Domains**, nothing is deleted yet: a confirmation lists the domains and says how many will be deleted, and, when there are any, how many subdomains will be deleted with them and how many linked SSL certificates will be kept without a domain. Click the red **Delete** button (such as **Delete 3 Domains**) to delete them, or **Cancel** to go back with your list. If those counts change before you confirm, such as when a subdomain is added, nothing is deleted and a fresh confirmation shows, for you to check again. If a domain on the list has been deleted meanwhile, the form shows again, saying which one.
 
 SSL Certificates
 ----------------
-As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the Bulk Updater page opens the SSL Certificates Bulk Updater, which changes many SSL certificates at the same time.
+As of v5.0.0, the **Domains** / **SSL Certificates** switch at the top of the Bulk Updater page opens the SSL Certificates Bulk Updater, which changes many SSL certificates at the same time.
 
 1. Click on **Bulk Updater** on the main menu, then **SSL Certificates**.
 
@@ -70,4 +70,4 @@ As of v4.28.0, the **Domains** / **SSL Certificates** switch at the top of the B
 
 Every change except **Refresh from Each Site** is recorded in the [Change History](change-history.md) as a Bulk Updater change.
 
-As of v4.28.0, a category, IP address, or SSL provider account that an SSL certificate uses can't be deleted, so certificates don't end up pointing at one that's gone.
+As of v5.0.0, a category, IP address, or SSL provider account that an SSL certificate uses can't be deleted, so certificates don't end up pointing at one that's gone.
