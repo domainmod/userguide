@@ -2,7 +2,7 @@ Segments are saved lists of domains that you can filter the Domains list by, suc
 
 Adding a Segment
 ----------------
-1. Click **Segments** on the main menu.
+1. Click **Assets** on the main menu, then click **Segments**. As of v5.0.0, Segments is under **Assets** -> **Domains** instead of on the main menu.
 
 2. Click the **Add Segment** button.
 
@@ -29,6 +29,8 @@ On the Domains page, click **Filters**, choose a segment from the **Segment** me
 - **Missing Domains**: domains that aren't in DomainMOD at all
 
 The last three are only shown when they have any domains, and each one's **View** link lists them, with an **Export Results** button that downloads them as a CSV file. The segment is shown above the list with the other filters in use, where you can remove it.
+
+As of v5.0.0, you can also click the **Segments** button beside **Filters** on the Domains page and choose a segment. It applies the segment and keeps your other filters. The **Manage Segments** link under the **Segment** filter opens the Segments page.
 
 Exporting
 ---------

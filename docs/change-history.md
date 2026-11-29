@@ -29,6 +29,8 @@ Click **Change History** on the main menu. Every user can see it, including read
 
 When one action changed several things, such as a Bulk Updater action, its **Source** shows a link such as "25 changes to 25 items", which lists every change it made.
 
+As of v5.0.0, the **Changes** button on the Domains, Subdomains, Hosting, SSL Certificates, and Watch List pages opens the Change History filtered to that type of item.
+
 Filters
 -------
 The list shows the last 30 days to start with. You can narrow it down with these filters, then click **Apply filters**:

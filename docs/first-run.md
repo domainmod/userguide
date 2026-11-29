@@ -6,6 +6,8 @@ If you haven't installed DomainMOD yet, please see the [Getting Started](getting
 -------
 The first thing you need to do is sign in to your new DomainMOD installation using the administrator username and password you chose during installation.
 
+As of v5.0.0, once [single sign-on](single-sign-on.md) is set up, the sign-in page also shows a button with your provider's name, such as **Sign In With Okta**.
+
 The admin account that gets created during installation has full control of your DomainMOD installation, so you should store the password in a safe place.
 
 Once you've signed in, the Dashboard shows a [Getting Started checklist](dashboard.md#the-getting-started-checklist) that walks you through the main steps on this page. It checks off the setup steps as you complete them, and goes away once you've added your first domain, hosting service, or SSL certificate.

@@ -47,7 +47,7 @@ The Watch List Page
 -------------------
 The list shows each domain's **Stage**, **Expiry** date, **Registered** date, **Estimated Drop**, **Registrar**, **Reason**, **Added By**, **Last Checked**, and **Next Check**. "(not updated)" beside a **Last Checked** time means the latest check didn't get an answer, so the details are from an earlier one.
 
-You can filter the list by **Stage**, **Reason**, **TLD**, **Estimated Drop** (Next 7 days, Next 30 days, or Any estimate), **Added By**, and whether it's **Archived**. To change several domains at once, tick them, choose **Archive**, **Unarchive**, **Change the reason**, or **Delete** from the **With the selected domains** menu, then click **Apply**. **Export** downloads the list as a CSV file, and **Changes** opens the watched domains' [Change History](change-history.md).
+You can filter the list by **Stage**, **Reason**, **TLD**, **Estimated Drop** (Next 7 days, Next 30 days, or Any estimate), **Added By**, and whether it's **Archived**, and, as of v5.0.0, by **Keyword Search**, **Expiring Between**, and **Registrar**. To change several domains at once, tick them, choose **Archive**, **Unarchive**, **Change the reason**, or **Delete** from the **With the selected domains** menu, then click **Apply**. **Export** downloads the list as a CSV file, and **Changes** opens the watched domains' [Change History](change-history.md).
 
 A Watched Domain's Page
 -----------------------

@@ -78,6 +78,6 @@ So although registry support may happen at *some* point, it's not currently very
 
 <h4>Is it possible to encrypt the data stored in DomainMOD?</h4>
 
-Not all of it. As of v4.27.0, DomainMOD can encrypt each user's MFA secret if you set a secret key (see [Security and MFA](security.md#for-administrators)), and if your database is on another server, the connection to it can be encrypted (see [Encrypted Database Connections](database-encryption.md)). The rest of the data in the database isn't encrypted, so keep the database and its backups safe.
+Not all of it. As of v4.27.0, DomainMOD can encrypt each user's MFA secret if you set a secret key, and as of v5.0.0, the same key also encrypts every saved credential, such as registrar API keys and passwords (see [Encrypting Saved Credentials](security.md#encrypting-saved-credentials)). If your database is on another server, the connection to it can be encrypted too (see [Encrypted Database Connections](database-encryption.md)). The rest of the data in the database isn't encrypted, so keep the database and its backups safe.
 
 For more information regarding the security of DomainMOD, please see [Security](getting-started.md#security) in the Getting Started section.

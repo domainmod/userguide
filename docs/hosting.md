@@ -30,7 +30,9 @@ A service with no matching fee is saved without a cost and shows **No fee** in t
 
 The Hosting Page
 ----------------
-The Hosting page lists your live hosting services (Active and Pending) to start with. You can filter it by **Hosting Provider**, **Hosting Account**, **Service Type**, **Billing Term**, **IP Address**, **Category**, **Owner**, and **Status**, and by renewal date. **Export** downloads the list as a CSV file, and you can choose its columns in **Settings** -> **Display Settings**.
+The Hosting page lists your live hosting services (Active and Pending) to start with. You can filter it by **Keyword Search**, **Hosting Provider**, **Hosting Account**, **Service Type**, **Billing Term**, **IP Address**, **Category**, **Owner**, **Status**, and **Renewing Between**, and by your [custom hosting fields](administration.md). As of v5.0.0, you can also filter it by **Auto-Renewal** and by **Linked Domains**, which finds the services with or without linked domains.
+
+The list shows the **Total Yearly Cost** and **Average Monthly Cost** of the services your filters match. **Export** downloads the list as a CSV file, and you can choose its columns in **Settings** -> **Display Settings**. **Raw List** opens the services' names as a plain list you can copy, and **Changes** opens the services' [Change History](change-history.md).
 
 Click a service to open its page, where you can edit its details and see its [Change History](change-history.md). Its **Domains** section lists the domains linked to it, each with its expiry date and status. It shows the first 100 by name, and when there are more, a link opens them all in the Domains list.
 

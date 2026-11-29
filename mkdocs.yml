@@ -41,6 +41,7 @@ nav:
     - Domain Queue: 'domain-queue.md'
     - Bulk Updater: 'bulk-updater.md'
     - Refreshing Domains: 'refreshing-domains.md'
+    - Subdomains: 'subdomains.md'
     - Watch List: 'watch-list.md'
     - Hosting: 'hosting.md'
     - SSL Queue: 'ssl-queue.md'

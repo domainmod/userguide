@@ -187,6 +187,18 @@ My export ends with a row saying it's incomplete
 
 That row means the export stopped early because of an error, so the file is missing data. As of v4.27.0, exports are written out as they're read, which lets very large exports work. Try the export again, and if it keeps happening, turn on **Debugging Mode** (see [Debugging](#debugging)) and check the **Debug Log** and your PHP error log.
 
+<a name="ssorefused"></a><h4>
+Single sign-on says "Ask your administrator to give you access."
+</h4>
+
+As of v5.0.0, "Single sign-on failed. Ask your administrator to give you access." means your provider signed you in, but DomainMOD refused the sign-in. You may not be linked to a DomainMOD user and can't be linked by email or created, your linked user may be inactive or have **Single Sign-On Allowed?** off, or, with **Roles From Groups** on, you may not be in any of its groups (or the provider didn't send the groups in a form DomainMOD can use), which applies to new and linked users alike. An administrator can check your user in **Administration** -> **Users** and the group settings in **Administration** -> **Single Sign-On** (see [Who Can Sign In](single-sign-on.md#who-can-sign-in) and [Roles From Groups](single-sign-on.md#roles-from-groups)).
+
+<a name="passwordrefused"></a><h4>
+The sign-in page says "Only administrators can sign in with a password."
+</h4>
+
+As of v5.0.0, this means **Password Sign-In** in **Administration** -> **System Settings** is set to **Administrators Only**, so use the button with your provider's name instead. A message such as "Your account signs in with Okta, not a password." (with your provider's name) means an administrator has turned off **Password Sign-In?** for your user (see [Password Sign-In and the Break-Glass Account](single-sign-on.md#password-sign-in-and-the-break-glass-account)).
+
 <BR>Debugging
 -------------
 If you're still having issues you can enable Debugging Mode, which will make DomainMOD start logging your actions and errors, which can help us troubleshoot your issue.
