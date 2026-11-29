@@ -52,6 +52,7 @@ nav:
     #- Maintenance: 'maintenance.md'
     - Administration: 'administration.md'
     - Security and MFA: 'security.md'
+    - Single Sign-On: 'single-sign-on.md'
     - Encrypted Database Connections: 'database-encryption.md'
     - Backup & Restore: 'backup-restore.md'
     - Data Warehouse: 'data-warehouse.md'

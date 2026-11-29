@@ -76,7 +76,7 @@ Then sign in. If DomainMOD asks you to upgrade the database, click **Upgrade Dat
 
 <a name="settings"></a>Settings
 --------
-The Compose file reads its settings from `.env`. Apart from the two passwords, every setting is optional, so you only need to change what you want to:
+The Compose file reads its settings from `.env`. As of v5.0.0, single sign-on needs none of them, since it's set up on **Administration** -> **Single Sign-On** (see [Single Sign-On](single-sign-on.md)). Apart from the two passwords, every setting is optional, so you only need to change what you want to:
 
 **`DOMAINMOD_PORT`**  
 The port DomainMOD answers on, on the host (8080 unless you change it).
