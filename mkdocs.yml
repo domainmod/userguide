@@ -20,7 +20,7 @@ theme:
 # page and each guide page (not Search or the 404 page). Set at each release's
 # guide step [O].
 extra:
-    domainmod_version: '4.27.0'
+    domainmod_version: '5.0.0'
 markdown_extensions:
   - admonition
   - markdown_include.include:
